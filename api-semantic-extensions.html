@@ -42,11 +42,11 @@
   <header>
 <p class="stack">Honours research · OpenAPI · Consumer Data Right</p>    <h1>API Semantic Extensions for OpenAPI</h1>
   </header>
-  <p>This was my final-year honours project at the University of Newcastle in 2026. I designed extensions to OpenAPI for business rules, lifecycle permissions and timing constraints, using Australia’s Consumer Data Right banking API schemas as a case study.</p>
+  <p>For my 2026 honours project at the University of Newcastle, I designed OpenAPI extensions for business rules, lifecycle permissions and timing constraints. I added the extensions to a working copy of Australia’s Consumer Data Right banking API description and built a compiler and evaluator to test the rules against collected records.</p>
 <h2>Rules that depend on earlier events</h2>
 <p>A schema can describe the timestamp fields in a transaction and the format each field should use. A rule about the order of two events also needs to compare their values. That kind of requirement is often written in prose. I wanted it to be inspectable alongside the API description and usable by a tool.</p>
 <h2>How the prototype checks a rule</h2>
-<p>I designed six extension families for shared context, operation rules, invariants, semantic annotations, lifecycle permissions and temporal obligations. Structured conditions cover common cases, with Common Expression Language available for custom conditions. The reference compiler turns supported declarations into rules. A passive evaluator checks previously collected data against those rules.</p>
+<p>I designed six extension families for shared context, operation rules, invariants, semantic annotations, lifecycle permissions and temporal obligations. Structured conditions cover common cases, with Common Expression Language available for custom conditions. The reference compiler turns supported declarations into rules. The evaluator applies them offline to previously collected observations.</p>
 <figure aria-label="Three-step diagram showing an OpenAPI declaration, compilation and a timing finding on a fictional transaction.">
   <div class="diagram">
     <p class="diagram-title">From OpenAPI to a timing finding</p>

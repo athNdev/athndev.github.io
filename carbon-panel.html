@@ -42,7 +42,7 @@
   <header>
 <p class="stack">Go · Docker</p>    <h1>Carbon Panel</h1>
   </header>
-  <p>Carbon Panel is an open-source control panel for Minecraft servers on your own hardware. I maintain the project. My work includes the dashboard and server settings, staged updates with configuration rollback, and the CI/CD pipeline that builds and verifies release artifacts.</p>
+  <p>I develop and maintain Carbon Panel, an open-source control panel for Minecraft servers on your own hardware. I designed the dashboard and server settings for local and remote Docker hosts. I built staged updates so administrators can prepare changes while players stay online, with automatic rollback if applying the batch fails. I also built the pipeline that validates releases before publishing them.</p>
 <figure class="project-figure project-figure--tall">
   <a class="figure-preview" href="/assets/portfolio/carbon-panel.webp" aria-label="Open full-size image. Carbon Panel dashboard showing cluster CPU and memory, host health, and Minecraft servers grouped by status.">
     <span class="image-mat" style="--image-width: 1125px"><img src="/assets/portfolio/carbon-panel.webp" alt="Carbon Panel dashboard showing cluster CPU and memory, host health, and Minecraft servers grouped by status." width="1125" height="1000" srcset="/assets/portfolio/carbon-panel-320.webp 320w, /assets/portfolio/carbon-panel-480.webp 480w, /assets/portfolio/carbon-panel-720.webp 720w, /assets/portfolio/carbon-panel-960.webp 960w, /assets/portfolio/carbon-panel.webp 1125w" sizes="(max-width: 740px) min(calc(88vw - 20px), 1125px), 604px"></span>
@@ -91,6 +91,8 @@
   <figcaption>A saved world open in World View.</figcaption>
 </figure>
 
+<h2>Backup checks and retention</h2>
+<p>I added pre-restore integrity checks so Carbon Panel can reject a damaged archive before replacing world data. Retention is scoped to each named backup task. An administrator can keep frequent world backups on a short rotation and retain full backups separately. <a href="https://carbonpanel.dev/docs/guides/backups/">Backup guide</a> · <a href="https://github.com/carbon-mine/carbonpanel/pull/119">Integrity and retention changes</a></p>
 <h2>From pull request to release</h2>
 <p>CI runs the Go suite and selected race-detector tests, checks that the backend builds for Windows and runs a Windows file-handling suite. Separate frontend jobs check the SvelteKit UI, including browser accessibility. <a href="https://github.com/carbon-mine/carbonpanel/blob/main/.github/workflows/ci.yml">CI workflow</a></p>
 <p>The release workflow builds five native bundles for Linux and macOS on x64 and ARM64, and Windows on x64. It verifies the bundles before assembling the Linux amd64 and arm64 container image. Publication checks the versioned image’s digest and both architectures before rolling the Stable aliases forward. The Nightly workflow qualifies a separate image against both registries and updates its own docs. The public version index records the commit and digest for each channel. <a href="https://github.com/carbon-mine/carbonpanel/blob/main/.github/workflows/release.yml">Stable release workflow</a> · <a href="https://github.com/carbon-mine/carbonpanel/blob/main/.github/workflows/cd.yml">Nightly workflow</a> · <a href="https://carbonpanel.dev/version-index.json">Public version index</a></p>
