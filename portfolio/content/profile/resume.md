@@ -3,7 +3,7 @@ title = "Résumé"
 description = "Atharv Naphade’s software engineering experience, University of Newcastle degree and research."
 +++
 
-Full-stack software engineer in Newcastle, Australia. [Full project index](/projects.html)
+Full-stack software engineer based in Newcastle, Australia. [Full project index](/projects.html)
 
 ## Experience
 
