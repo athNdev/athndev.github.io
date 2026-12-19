@@ -1,0 +1,101 @@
+:root {
+  color-scheme: light;
+  --paper: #fcfbf7;
+  --blue: #2454a6;
+  --ink: #212423;
+  --muted: #616462;
+  --rule: #d8dad4;
+  --image-edge: #0002;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #1c1e1d;
+  --blue: #a8c7ff;
+  --ink: #f2eee5;
+  --muted: #b7b8b0;
+  --rule: #454843;
+  --image-edge: #fff3;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --paper: #1c1e1d;
+    --blue: #a8c7ff;
+    --ink: #f2eee5;
+    --muted: #b7b8b0;
+    --rule: #454843;
+    --image-edge: #fff3;
+  }
+}
+
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 Arial, sans-serif; }
+main { max-width: 780px; margin: auto; padding: 29px 6vw 76px; }
+.toolbar { min-height: 44px; display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 3px; }
+.toolbar button { margin-left: auto; min-height: 36px; padding: 0 10px; border: 1px solid var(--rule); border-radius: 4px; color: var(--muted); background: transparent; font: inherit; font-size: 13px; cursor: pointer; }
+.toolbar button[aria-pressed="true"] { color: var(--blue); border-color: currentColor; }
+.intro, nav, .row, .update, .post { display: flex; align-items: center; gap: 20px; }
+.intro, .update, .post { justify-content: space-between; }
+.intro { padding-bottom: 54px; }
+.intro svg { flex: 0 1 178px; width: 178px; color: var(--blue); }
+h1, h2, p { margin: 0; font-weight: 400; }
+h1 { font: 56px/1.12 Georgia, serif; letter-spacing: -.055em; overflow-wrap: break-word; }
+p { color: var(--muted); font-size: 15px; }
+.intro p { font-size: 18px; margin-top: 8px; }
+nav { margin-top: 17px; font-size: 15px; }
+a { color: var(--blue); text-decoration: none; }
+a:hover, a:hover strong { text-decoration: underline; text-underline-offset: 4px; color: var(--blue); }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; border-radius: 2px; }
+.home-section { display: grid; grid-template-columns: 22% minmax(0, 1fr); border-top: 1px solid var(--rule); padding: 32px 0; }
+h2 { font: italic 23px Georgia, serif; letter-spacing: -.035em; }
+.entries { list-style: none; margin: 0; padding: 0; }
+.entries li + li { margin-top: 24px; }
+strong { display: block; color: var(--ink); font-size: 18px; letter-spacing: -.025em; font-weight: 600; }
+.row svg { width: 23px; flex: none; stroke: currentColor; stroke-width: 1.45; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.stack, time { color: var(--muted); font: 13px/1.4 Consolas, monospace; }
+.row .stack { margin-left: auto; text-align: right; }
+.arrow { font-size: 18px; }
+.update img { width: 36%; }
+img { display: block; width: 100%; height: auto; border-radius: 5px; outline: 1px solid var(--image-edge); outline-offset: -1px; }
+.update p { max-width: 275px; }
+time { display: block; margin-bottom: 8px; }
+.post time { order: 1; margin: 0 0 0 auto; }
+.post .arrow { order: 2; }
+
+article { max-width: 630px; margin: 56px auto 70px; }
+article header .stack { margin-bottom: 8px; }
+article .parent { margin: 12px 0 0; font: inherit; }
+article p, article li { font: 21px/1.6 Georgia, serif; color: inherit; }
+article p { margin: 24px 0; }
+article a { text-decoration: underline; text-underline-offset: 3px; }
+article h2 { margin-top: 30px; }
+figure { margin: 30px 0; }
+figcaption { color: var(--muted); margin-top: 8px; font-size: 14px; }
+pre { padding: 12px; border: 1px solid var(--rule); white-space: pre-wrap; overflow-wrap: anywhere; }
+.related { border-top: 1px solid var(--rule); }
+.related time { display: inline; margin-left: 6px; }
+
+@media (max-width: 820px) {
+  .row .stack { display: none; }
+  .row .arrow { margin-left: auto; }
+}
+@media (max-width: 670px) {
+  main { padding-top: 14px; padding-bottom: 42px; }
+  .intro { position: relative; padding-bottom: 32px; }
+  .intro svg { position: absolute; width: 85px; right: 0; bottom: 24px; }
+  h1 { font-size: clamp(34px, 10vw, 48px); }
+  .intro p { font-size: 15px; }
+  nav { margin-top: 26px; }
+  .home-section { display: block; padding: 25px 0; }
+  h2 { margin-bottom: 20px; }
+  .row { gap: 12px; }
+  .row p { font-size: 14px; }
+  .update, .post { display: block; }
+  .update img { margin-top: 18px; width: 100%; }
+  .update p { max-width: none; }
+  .post time { margin-bottom: 8px; }
+  .post .arrow { display: none; }
+  article { margin-top: 44px; }
+  article p, article li { font-size: 19px; }
+}
