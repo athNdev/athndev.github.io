@@ -50,11 +50,15 @@
 <path d="M4 12 12 4M5 4h7v7"/>
 </svg></span>
   </a>
-  <figcaption>Cluster overview from the public showcase.</figcaption>
+  <figcaption>The public showcase dashboard uses the shared page header, action buttons and status tags.</figcaption>
 </figure>
 <h2>Run servers across Docker hosts</h2>
 <p>The Go controller manages server containers and persistent data. The SvelteKit dashboard shows host capacity and server state for local and remote Docker hosts. From a server’s page, operators can use the console, choose a loader, edit settings, manage players and files, and restore backups. A hostname-aware Minecraft proxy can route players to different servers through a shared listener.</p>
 <p>Freeze and Deep Sleep handle empty servers differently. Freeze suspends the container process and keeps its memory allocated. Deep Sleep stops the container and returns the JVM’s memory to the host. A player login through the proxy wakes a sleeping server, with a cold start after Deep Sleep. Server-list pings leave it asleep. <a href="https://carbonpanel.dev/docs/guides/sleep-and-wake/">Sleep and wake guide</a> · <a href="https://carbonpanel.dev/docs/guides/proxy-routing/">Proxy routing</a></p>
+<h2>Carbon design system</h2>
+<p>I established the shared CSS foundations and brought common controls into Panel’s own Svelte component library. In the dashboard above, the shared page header sets out the title and actions, and status tags put labels such as Running and Stopped beside each server. I adopted the same header across the server, settings and Modpack Studio screens, with the shell handling page padding. <a href="https://github.com/carbon-mine/carbonpanel/pull/318">Foundation changes</a> · <a href="https://github.com/carbon-mine/carbonpanel/pull/348">Panel adoption</a></p>
+<p>The tokens give the light and dark palettes the same named roles for surfaces, text, actions and status. A four-pixel spacing scale and shared control heights keep dense screens aligned. The button component also defines focus, disabled and loading behaviour in one place. Token tests check contrast for key text, controls and status tags in both palettes. <a href="https://github.com/carbon-mine/carbonpanel/blob/main/web/carbon-panel/src/lib/design-system/tokens.test.ts">Token tests</a></p>
+<p>The visual language draws on IBM Carbon. This is a working reference for Carbon Panel’s implementation. Some components still use hard-coded colours, which the reference identifies so they can be migrated screen by screen. The Svelte components live in the Panel repository. <a href="https://carbonpanel.dev/design-system/">Carbon Panel design reference</a></p>
 <h2>Stage a change while players are online</h2>
 <p>An operator can stage supported settings, files, mods and datapacks as one batch. They can review the pending changes and choose the next restart, an empty-server window or a specific time where the chosen items support it. The live server continues using its existing configuration until the batch applies. Each server has one open batch. An operator can open <strong>Scheduled update</strong> to review the items, remove a change or move the batch to a different window.</p>
 <figure class="project-figure">
