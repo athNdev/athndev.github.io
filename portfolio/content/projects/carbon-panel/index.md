@@ -24,7 +24,7 @@ I established the shared CSS foundations and brought common controls into Panel�
 
 The tokens give the light and dark palettes the same named roles for surfaces, text, actions and status. A four-pixel spacing scale and shared control heights keep dense screens aligned. The button component also defines focus, disabled and loading behaviour in one place. Token tests check contrast for key text, controls and status tags in both palettes. [Token tests](https://github.com/carbon-mine/carbonpanel/blob/main/web/carbon-panel/src/lib/design-system/tokens.test.ts)
 
-The visual language draws on IBM Carbon. This is a working reference for Carbon Panel’s implementation. Some components still use hard-coded colours, which the reference identifies so they can be migrated screen by screen. The Svelte components live in the Panel repository. [Carbon Panel design reference](https://carbonpanel.dev/design-system/)
+The visual language draws on IBM Carbon. This is a working reference for Carbon Panel’s implementation. Some components still use hard-coded colours, which the reference identifies so they can be migrated screen by screen. The Svelte components live in the Panel repository. [Carbon Panel design reference](https://carbonpanel.dev/design-system/) · [Carbon Mine Design System case study](/carbon-mine-design-system.html)
 
 ## Stage a change while players are online
 
