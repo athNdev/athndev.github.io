@@ -2,7 +2,7 @@
 
 > Software engineer in Newcastle, Australia.
 
-Portfolio with software and research projects, professional experience, release notes and writing.
+Project write-ups, a résumé, release notes and writing.
 
 ## Site
 
@@ -14,12 +14,12 @@ Portfolio with software and research projects, professional experience, release 
 
 ## Projects
 
-- [Carbon Panel](https://athn.dev/carbon-panel.html): Self-hosted Minecraft server management.
+- [Carbon Panel](https://athn.dev/carbon-panel.html): Manage Minecraft servers on local and remote Docker hosts.
 - [Carbon Desktop](https://athn.dev/carbon-desktop.html): A native Minecraft Java launcher in development.
 - [BettaResume](https://athn.dev/bettaresume.html): A résumé builder with live PDF preview.
-- [BBResque](https://athn.dev/bbresque.html): A bulk downloader for Blackboard courses.
-- [API Semantic Extensions for OpenAPI](https://athn.dev/api-semantic-extensions.html): Honours research on expressing and evaluating business rules, permissions and timing constraints in OpenAPI.
-- [Privacy-Preserving AI Coding Assistant](https://athn.dev/privacy-preserving-ai-coding-assistant.html): A research prototype that keeps raw source files and identifier mappings local when using cloud models.
+- [BBResque](https://athn.dev/bbresque.html): Download a Blackboard course’s files in their original folder structure.
+- [API Semantic Extensions for OpenAPI](https://athn.dev/api-semantic-extensions.html): Honours research on checking business rules, permissions and timing constraints in banking APIs.
+- [Privacy-Preserving AI Coding Assistant](https://athn.dev/privacy-preserving-ai-coding-assistant.html): A Python prototype that pseudonymises code before sending context to cloud models.
 
 ## Writing
 
@@ -27,5 +27,5 @@ Portfolio with software and research projects, professional experience, release 
 
 ## Project updates
 
-- [Carbon Panel moves to Carbon Mine](https://athn.dev/carbon-panel-publication.html): Source and release references now point to the Carbon Mine organisation.
-- [Carbon Panel 2.2.1](https://athn.dev/carbon-panel-2-2-1.html): Fixed a unit mix-up in the Docker memory limit.
+- [Carbon Panel moves to Carbon Mine](https://athn.dev/carbon-panel-publication.html): The repository and GHCR references now point to Carbon Mine.
+- [Carbon Panel 2.2.1](https://athn.dev/carbon-panel-2-2-1.html): Fixed how Docker Overrides displayed memory limits in MiB and GiB.

@@ -13,7 +13,7 @@
     <title>Carbon Panel moves to Carbon Mine</title>
     <link rel="alternate" href="https://athn.dev/carbon-panel-publication.html" type="text/html" />
     <updated>2026-12-19T00:00:00Z</updated>
-    <summary>Source and release references now point to the Carbon Mine organisation.</summary>
+    <summary>The repository and GHCR references now point to Carbon Mine.</summary>
     <category term="updates" />
   </entry>
   <entry>
@@ -21,7 +21,7 @@
     <title>Carbon Panel 2.2.1</title>
     <link rel="alternate" href="https://athn.dev/carbon-panel-2-2-1.html" type="text/html" />
     <updated>2026-12-05T00:00:00Z</updated>
-    <summary>Fixed a unit mix-up in the Docker memory limit.</summary>
+    <summary>Fixed how Docker Overrides displayed memory limits in MiB and GiB.</summary>
     <category term="updates" />
   </entry>
   <entry>

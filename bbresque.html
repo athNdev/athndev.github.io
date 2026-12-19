@@ -4,28 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>BBResque · Atharv Naphade</title>
-  <meta name="description" content="A bulk downloader for Blackboard courses.">
+  <meta name="description" content="Download a Blackboard course’s files in their original folder structure.">
   <meta name="robots" content="max-image-preview:large">
   <link rel="canonical" href="https://athn.dev/bbresque.html">
   <link rel="alternate" type="application/atom+xml" title="Writing and project updates" href="https://athn.dev/feed.xml">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Atharv Naphade">
   <meta property="og:title" content="BBResque">
-  <meta property="og:description" content="A bulk downloader for Blackboard courses.">
+  <meta property="og:description" content="Download a Blackboard course’s files in their original folder structure.">
   <meta property="og:url" content="https://athn.dev/bbresque.html">
   <meta property="og:image" content="https://athn.dev/assets/portfolio/social/bbresque.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="BBResque. A bulk downloader for Blackboard courses.">
+  <meta property="og:image:alt" content="BBResque. Download a Blackboard course’s files in their original folder structure.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="BBResque">
-  <meta name="twitter:description" content="A bulk downloader for Blackboard courses.">
+  <meta name="twitter:description" content="Download a Blackboard course’s files in their original folder structure.">
   <meta name="twitter:image" content="https://athn.dev/assets/portfolio/social/bbresque.jpg">
-  <meta name="twitter:image:alt" content="BBResque. A bulk downloader for Blackboard courses.">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://athn.dev/#website", "@type": "WebSite", "description": "Software engineer in Newcastle, Australia.", "inLanguage": "en-AU", "name": "Atharv Naphade", "publisher": {"@id": "https://athn.dev/#person"}, "url": "https://athn.dev/"}, {"@id": "https://athn.dev/#person", "@type": "Person", "name": "Atharv Naphade", "sameAs": ["https://github.com/athNdev", "https://www.linkedin.com/in/atharvnaphade/"], "url": "https://athn.dev/"}, {"@id": "https://athn.dev/bbresque.html#page", "@type": "WebPage", "description": "A bulk downloader for Blackboard courses.", "inLanguage": "en-AU", "isPartOf": {"@id": "https://athn.dev/#website"}, "mainEntity": {"@id": "https://athn.dev/bbresque.html#software"}, "name": "BBResque", "url": "https://athn.dev/bbresque.html"}, {"@id": "https://athn.dev/bbresque.html#software", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/athNdev/BBResque", "description": "A bulk downloader for Blackboard courses.", "mainEntityOfPage": {"@id": "https://athn.dev/bbresque.html#page"}, "name": "BBResque", "programmingLanguage": "JavaScript", "url": "https://athn.dev/bbresque.html"}]}</script>
+  <meta name="twitter:image:alt" content="BBResque. Download a Blackboard course’s files in their original folder structure.">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://athn.dev/#website", "@type": "WebSite", "description": "Software engineer in Newcastle, Australia.", "inLanguage": "en-AU", "name": "Atharv Naphade", "publisher": {"@id": "https://athn.dev/#person"}, "url": "https://athn.dev/"}, {"@id": "https://athn.dev/#person", "@type": "Person", "name": "Atharv Naphade", "sameAs": ["https://github.com/athNdev", "https://www.linkedin.com/in/atharvnaphade/"], "url": "https://athn.dev/"}, {"@id": "https://athn.dev/bbresque.html#page", "@type": "WebPage", "description": "Download a Blackboard course\u2019s files in their original folder structure.", "inLanguage": "en-AU", "isPartOf": {"@id": "https://athn.dev/#website"}, "mainEntity": {"@id": "https://athn.dev/bbresque.html#software"}, "name": "BBResque", "url": "https://athn.dev/bbresque.html"}, {"@id": "https://athn.dev/bbresque.html#software", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/athNdev/BBResque", "description": "Download a Blackboard course\u2019s files in their original folder structure.", "mainEntityOfPage": {"@id": "https://athn.dev/bbresque.html#page"}, "name": "BBResque", "programmingLanguage": "JavaScript", "url": "https://athn.dev/bbresque.html"}]}</script>
   <script src="/assets/portfolio/theme.js?v=5ffc6df79d47"></script>
-  <link rel="stylesheet" href="/assets/portfolio/style.css?v=d45d27017a0b">
+  <link rel="stylesheet" href="/assets/portfolio/style.css?v=104afe7cdf74">
 </head>
 <body>
   <main class="project-page">
@@ -40,9 +40,9 @@
   <header>
 <p class="stack">Node.js</p>    <h1>BBResque</h1>
   </header>
-  <p>Atharv wrote BBResque when the University of Newcastle was moving its learning management system from Blackboard to Canvas ahead of Semester 1, 2022. Saving a course by hand meant opening its folders, downloading individual attachments and rebuilding their hierarchy on disk. BBResque automated that work for students saving course materials they could already access.</p>
-<h2>From course folders to local files</h2>
-<p>The Windows command-line utility opened a Chrome session in which the student signed in and selected a course-materials page. Once the student indicated the page was ready, the program traversed folders and attachment pages. It wrote the files under the Downloads directory and reconstructed the course hierarchy.</p>
+  <p>The University of Newcastle moved from Blackboard to Canvas ahead of Semester 1, 2022. Saving a course by hand meant opening its folders, downloading individual attachments and rebuilding their hierarchy on disk. I wrote BBResque so students could save the course materials they already had access to in one go.</p>
+<h2>Downloading a course</h2>
+<p>The Windows command-line utility opened a Chrome session in which the student signed in and selected a course-materials page. When the student confirmed the page was ready, BBResque followed the course folders and attachment pages and saved the files under Downloads in matching folders.</p>
 <figure aria-label="BBResque workflow diagram from a selected Blackboard course page through folder traversal and attachment discovery to a local Downloads tree.">
   <div class="diagram">
     <p class="diagram-title">From course page to Downloads</p>
@@ -52,14 +52,14 @@
       <li><strong>Save the course tree</strong><span>Save files into matching folders under Downloads.</span></li>
     </ol>
   </div>
-  <figcaption>Workflow illustration showing where BBResque replaced repeated navigation and manual filing. <a class="figure-action icon-link" href="/assets/portfolio/bbresque-workflow.webp">Full-size diagram<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+  <figcaption>The student signs in and selects the course before the command-line tool takes over. <a class="figure-action icon-link" href="/assets/portfolio/bbresque-workflow.webp">Full-size diagram<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
 <path d="M4 12 12 4M5 4h7v7"/>
 </svg></a></figcaption>
 </figure>
 
-<h2>Implementation and history</h2>
-<p>Puppeteer handled the browser and navigation within the chosen course. Cheerio parsed returned pages to identify downloadable attachments. The command-line process reported its progress, while the download code handled local file placement. Later releases improved folder organisation and fixed failures from special characters and incorrectly encoded paths. Those changes addressed ordinary course naming and folder structures that the initial implementation did not handle reliably.</p>
-<p>The GitHub repository is archived. The MIT-licensed source and npm package remain available as a record of the migration tool. The npm package’s last published version is 1.5.5.</p>
+<h2>Browser automation and releases</h2>
+<p>Puppeteer handled the browser and navigation within the chosen course. Cheerio parsed returned pages to identify downloadable attachments. The command-line process reported its progress, while the download code handled local file placement. Later releases improved folder organisation and fixed failures from special characters and incorrectly encoded paths.</p>
+<p>The GitHub repository is archived. The MIT-licensed source and npm package are still available. The last npm release was 1.5.5.</p>
 <p><a href="https://github.com/athNdev/BBResque">Archived source and version history</a> · <a href="https://www.npmjs.com/package/bbresque">npm package</a></p>
 
   <footer class="entry-footer"><a class="icon-link" href="/projects.html"><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false">

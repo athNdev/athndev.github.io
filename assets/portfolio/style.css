@@ -45,8 +45,8 @@ main { max-width: 780px; margin: auto; padding: 29px 6vw 76px; }
 .toolbar { min-height: 44px; display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 3px; }
 .toolbar button { margin-left: auto; min-height: 36px; padding: 0 10px; border: 1px solid var(--rule); border-radius: 4px; color: var(--muted); background: transparent; font: inherit; font-size: 13px; cursor: pointer; }
 .toolbar button[aria-pressed="true"] { color: var(--blue); border-color: currentColor; background: var(--pressed); }
-.intro, nav, .row, .update, .post { display: flex; align-items: center; gap: 20px; }
-.intro, .update, .post { justify-content: space-between; }
+.intro, nav, .row, .post { display: flex; align-items: center; gap: 20px; }
+.intro, .post { justify-content: space-between; }
 .intro { padding: 24px 0 50px; }
 .intro > svg { flex: 0 1 178px; width: 178px; color: var(--blue); }
 h1, h2, p { margin: 0; font-weight: 400; }
@@ -78,7 +78,6 @@ h2 { font: italic 23px Georgia, serif; letter-spacing: -.035em; }
 .project-index .row { box-sizing: border-box; min-height: 58px; padding: 10px 0; }
 .project-directory-link { min-height: 44px; margin-top: 6px; font-size: 15px; }
 .project-directory { max-width: 630px; margin: 56px auto; }
-.project-directory > p:first-of-type { margin-top: 12px; }
 .project-directory section { border-top: 1px solid var(--rule); margin-top: 32px; padding-top: 18px; }
 .project-directory h2 { margin: 0 0 12px; }
 .resume-detail h2 { border-top: 1px solid var(--rule); padding-top: 20px; }
@@ -96,7 +95,6 @@ h2 { font: italic 23px Georgia, serif; letter-spacing: -.035em; }
 .arrow { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .icon-link { display: inline-flex; align-items: center; gap: 4px; }
 .icon-link .arrow { width: 13px; height: 13px; }
-.update img { width: 36%; max-width: 250px; }
 img { display: block; width: 100%; height: auto; border-radius: 5px; outline: 1px solid var(--image-edge); outline-offset: -1px; }
 .image-mat {
   --mat-inset: clamp(5px, 1.1vw, 12px);
@@ -108,7 +106,8 @@ img { display: block; width: 100%; height: auto; border-radius: 5px; outline: 1p
   background: var(--mat);
 }
 .image-mat img { border-radius: 2px; }
-.update p { max-width: 275px; }
+.update { display: block; }
+.update time { margin-bottom: 3px; }
 time { display: block; margin-bottom: 8px; }
 .post time { order: 1; margin: 0 0 0 auto; }
 .post .arrow { order: 2; }
@@ -164,9 +163,7 @@ pre { padding: 12px; border: 1px solid var(--rule); white-space: pre-wrap; overf
   .project-index strong { font-size: 22px; }
   .row { gap: 12px; }
   .row p { font-size: 14px; }
-  .update, .post { display: block; }
-  .update img { margin-top: 18px; width: 100%; max-width: none; }
-  .update p { max-width: none; }
+  .post { display: block; }
   .post time { margin-bottom: 8px; }
   .post .arrow { display: none; }
   article, .project-directory { margin-top: 44px; }
@@ -177,8 +174,7 @@ pre { padding: 12px; border: 1px solid var(--rule); white-space: pre-wrap; overf
 article h3 { margin: 24px 0 0; font: 20px Georgia, serif; }
 article li + li { margin-top: 6px; }
 .contact { margin-top: 40px; }
-.contact > p:first-of-type { margin: 14px 0 22px; }
-.contact form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; max-width: 550px; }
+.contact form { margin-top: 22px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; max-width: 550px; }
 .contact form[hidden] { display: none; }
 .contact label { margin-top: 10px; font-weight: 600; }
 .contact input, .contact textarea {
