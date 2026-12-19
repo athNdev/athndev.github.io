@@ -2,7 +2,7 @@
 title = "BettaResume"
 description = "Résumé editor with local Typst rendering and cloud sync."
 stack = "TypeScript · Next.js"
-order = 3
+order = 4
 repository = "https://github.com/athNdev/bettaresume"
 language = "TypeScript"
 

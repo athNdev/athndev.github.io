@@ -2,7 +2,7 @@
 title = "Privacy-Preserving AI Coding Assistant"
 description = "A Python prototype that pseudonymises code before sending context to cloud models."
 stack = "Winter research · Python"
-order = 6
+order = 7
 category = "Research"
 
 [diagrams."coding-assistant-local-boundary.webp"]
