@@ -79,7 +79,7 @@ def build():
     home = {
         "featured_project": next((project for project in projects if project.get("featured") and project["image"]), None),
         "path": "/", "slug": "home", "title": NAME,
-        "description": "Software engineer in Newcastle, Australia.",
+        "description": "Software engineer based in Newcastle, Australia.",
         "date": None, "image": None, "projects": projects[:4], "updates": updates,
         "writing": writing, "template": "layouts/home.html",
         "profiles": PROFILES,
