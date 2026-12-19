@@ -1,0 +1,22 @@
+{% extends "layouts/base.html" %}
+{% block scripts %}<script src="{{ 'contact.js' | versioned_asset }}" defer></script>{% endblock %}
+{% block body %}
+<article class="contact">
+  <h1>{{ title }}</h1>
+  <form id="contact-form" action="https://athn.netlify.app/.netlify/functions/send-email" method="post" enctype="multipart/form-data" hidden>
+    <label for="name">Name</label>
+    <input id="name" name="name" autocomplete="name" required>
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" autocomplete="email" required>
+    <label for="message">Message</label>
+    <textarea id="message" name="message" rows="5" required></textarea>
+    <div id="contact-verification" data-sitekey="0x4AAAAAABlEOA5FRU8N8PZc"></div>
+    <div id="contact-verification-status" class="form-message" role="status">Loading verification…</div>
+    <button type="submit" aria-describedby="contact-verification-status" disabled>Send message</button>
+    <div id="contact-success" class="form-message" role="status" tabindex="-1"></div>
+    <div id="contact-error" class="form-message" role="alert" tabindex="-1"></div>
+  </form>
+  <p id="contact-js-note" class="contact-alternative">The form needs JavaScript to verify and send messages.</p>
+  <p class="contact-alternative"><a href="https://www.linkedin.com/in/atharvnaphade/">Message me on LinkedIn</a>.</p>
+</article>
+{% endblock %}

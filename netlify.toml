@@ -1,6 +1,10 @@
 [build]
   functions = "netlify/functions"
-  publish = "."
+  command = "python3 -m venv portfolio/.venv && portfolio/.venv/bin/python -m pip install -r portfolio/requirements.txt && portfolio/.venv/bin/python portfolio/build.py"
+  publish = "portfolio/dist"
+
+[build.environment]
+  PYTHON_VERSION = "3.12.10"
 
 [functions]
   directory = "netlify/functions"

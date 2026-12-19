@@ -1,0 +1,14 @@
+{% extends "layouts/base.html" %}
+{% from "partials/project-list.html" import project_list %}
+{% block body %}
+<div class="project-directory">
+  <h1>{{ title }}</h1>
+  {% for label, entries in groups %}
+  <section aria-labelledby="projects-{{ loop.index }}">
+    <h2 id="projects-{{ loop.index }}">{{ label }}</h2>
+    {{ project_list(entries) }}
+  </section>
+  {% endfor %}
+  <p class="entry-footer"><a href="/resume.html">Résumé and experience</a></p>
+</div>
+{% endblock %}
