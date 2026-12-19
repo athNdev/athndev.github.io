@@ -47,7 +47,7 @@
 <p>A schema can describe the timestamp fields in a transaction and the format each field should use. A rule about the order of two events also needs to compare their values. That kind of requirement is often written in prose. I wanted it to be inspectable alongside the API description and usable by a tool.</p>
 <h2>How the prototype checks a rule</h2>
 <p>I designed six extension families for shared context, operation rules, invariants, semantic annotations, lifecycle permissions and temporal obligations. Structured conditions cover common cases, with Common Expression Language available for custom conditions. The reference compiler turns supported declarations into rules. The evaluator applies them offline to previously collected observations.</p>
-<figure aria-label="Three-step diagram showing an OpenAPI declaration, compilation and a timing finding on a fictional transaction.">
+<figure id="timing-check" aria-label="Three-step diagram showing an OpenAPI declaration, compilation and a timing finding on a fictional transaction.">
   <div class="diagram">
     <p class="diagram-title">From OpenAPI to a timing finding</p>
     <ol>
@@ -60,7 +60,6 @@
 <path d="M4 12 12 4M5 4h7v7"/>
 </svg></a></figcaption>
 </figure>
-
 <h2>From fixture tests to the record assessment</h2>
 <p>An automated test driver built synthetic banking observations from fixture definitions with separately specified expected outcomes. The cases covered conforming values, violations, boundary values and incomplete inputs. It compared detailed findings by declaration and evidence identity and checked that the report summaries agreed on counts and unknown outcomes. A wider smoke run exercised the rules together. That run checked integration, while the labelled fixtures supplied the expected results for individual cases.</p>
 <p>I then ran two timing assertions across 1.64 million anonymised transaction records. The checks compared execution time with posting time and with value time. Separate aggregate comparisons reproduced the counts and measured overlap between the two assertions. The record count describes the offline assessment’s input size. No throughput benchmark or Consumer Data Right conformance result was established by that assessment.</p>
