@@ -1,6 +1,6 @@
 +++
 title = "Carbon Mine Design System"
-description = "How IBM Carbon informed Panel and Desktop, and how I keep their UI consistent through shared references, agent workflows and review."
+description = "IBM Carbon foundations and agent-assisted UI review across Panel and Desktop."
 stack = "UI/UX · Svelte · GPUI"
 category = "Design"
 order = 3
