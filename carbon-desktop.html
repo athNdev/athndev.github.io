@@ -15,32 +15,45 @@
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Carbon Desktop. A native Minecraft Java launcher in development. Carbon Desktop Home with recent Minecraft instances and the selected instance&#39;s setup details.">
+  <meta property="og:image:alt" content="Carbon Desktop. A native Minecraft Java launcher in development. Carbon Desktop Home with recent Minecraft instances and a selected instance’s setup details.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Carbon Desktop">
   <meta name="twitter:description" content="A native Minecraft Java launcher in development.">
   <meta name="twitter:image" content="https://athn.dev/assets/portfolio/social/carbon-desktop.jpg">
-  <meta name="twitter:image:alt" content="Carbon Desktop. A native Minecraft Java launcher in development. Carbon Desktop Home with recent Minecraft instances and the selected instance&#39;s setup details.">
+  <meta name="twitter:image:alt" content="Carbon Desktop. A native Minecraft Java launcher in development. Carbon Desktop Home with recent Minecraft instances and a selected instance’s setup details.">
   <script src="/assets/portfolio/theme.js"></script>
   <link rel="stylesheet" href="/assets/portfolio/style.css">
 </head>
 <body>
   <main>
     <div class="toolbar">
-<a href="/">← Atharv Naphade</a>      <button type="button" id="theme-toggle" aria-pressed="false" hidden>Dark mode</button>
+<div class="toolbar-links"><a class="icon-link" href="/"><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+<path d="M12.5 8h-9m4-4-4 4 4 4"/>
+</svg>Atharv Naphade</a><a href="/contact.html">Contact</a></div>      <button type="button" id="theme-toggle" aria-pressed="false" hidden>Dark mode</button>
     </div>
 <article>
   <header>
 <p class="stack">Rust · GPUI</p>    <h1>Carbon Desktop</h1>
   </header>
-  <p>Carbon Desktop is a native Rust and GPUI application for managing local Minecraft Java Edition instances. Each instance has its own game folder and settings. The launcher can review a vanilla installation, fetch its game files and a matching Java runtime, and verify prepared files offline.</p>
-<p>The development preview can also review a local Modrinth pack, copy its overrides, and record remaining loader and dependency requirements. Managed runtime preparation currently supports Windows x64 and Linux x64. macOS and ARM64 are build targets. Authenticated gameplay and full mod-loader installation are in development.</p>
-<p><a href="https://github.com/carbon-mine/carbon-desktop">Source and project status</a> · <a href="https://carbon-mine.github.io/carbon-desktop/docs/">Documentation</a></p>
+<figure>
+  <a href="/assets/portfolio/carbon-desktop.webp"><img src="/assets/portfolio/carbon-desktop.webp" alt="Carbon Desktop Home with recent Minecraft instances and a selected instance’s setup details." width="1266" height="853"></a>
+  <figcaption>The GPUI Home screen from the project’s seeded development build.</figcaption>
+</figure>
+  <p>Carbon Desktop is a native application for organising Minecraft Java Edition installations on a player’s machine. Atharv develops the launcher, with work focused on modpack synchronisation and on limiting what an instance can access on the host. Those efforts sit alongside a working local library and vanilla installation preparation.</p>
+<h2>From a profile to a prepared installation</h2>
+<p>The library manages separate profiles with their own game folders, memory settings and starting window sizes. Players can create, edit and clone profiles. The wide desktop layout keeps the library and selected instance visible together. In a narrow window, a dedicated instance view has separate navigation back to the library.</p>
+<figure>
+  <a href="/assets/portfolio/carbon-desktop-library.webp"><img src="/assets/portfolio/carbon-desktop-library.webp" alt="Carbon Desktop’s wide library with a searchable list of local instances next to actions and setup information for the selected instance." width="1030" height="781" loading="lazy"></a>
+  <figcaption>Wide library workspace from the public GPUI build. Profiles, settings and setup actions sit alongside the local library.</figcaption>
+</figure>
 
-  <figure>
-    <a href="/assets/portfolio/carbon-desktop.webp"><img src="/assets/portfolio/carbon-desktop.webp" alt="Carbon Desktop Home with recent Minecraft instances and the selected instance&#39;s setup details." width="1266" height="853"></a>
-    <figcaption>The GPUI Home screen from the project&#39;s seeded development build.</figcaption>
-  </figure>
+<p>Before downloading, the install review lists what the instance needs and its download size. The launcher then fetches version files from Mojang and prepares a matching Eclipse Temurin JDK in application storage. Progress and cancellation are available during setup, and installed files can be checked offline later. Local Modrinth pack import reviews a <code>.mrpack</code> archive, copies its overrides into a separate instance and records the loader or dependencies still required.</p>
+<h2>Native interface and shared Rust code</h2>
+<p>The GPUI application is the active frontend. Rust crates separate profile storage, Java runtime preparation, vanilla game files and pack import from the desktop presentation. The earlier Svelte/Tauri shell remains in the repository as a design reference. Current GPUI builds have native file pickers, keyboard navigation and system, light and dark appearance settings.</p>
+<h2>Development preview</h2>
+<p>Windows x64 and Linux x64 support managed runtime and vanilla file preparation. macOS and ARM64 are build targets with runtime work still in progress. The Play action leads into setup and account readiness. Protected game launch, authenticated multiplayer and complete mod-loader installation remain in development. The project tracks those separately in its acceptance matrix.</p>
+<p><a href="https://github.com/carbon-mine/carbon-desktop">Source and project status</a> · <a href="https://carbon-mine.github.io/carbon-desktop/docs/">Documentation</a> · <a href="https://github.com/carbon-mine/carbon-desktop/blob/main/docs/acceptance-matrix.md">Acceptance matrix</a></p>
+
 </article>
   </main>
 </body>

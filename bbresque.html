@@ -27,14 +27,26 @@
 <body>
   <main>
     <div class="toolbar">
-<a href="/">← Atharv Naphade</a>      <button type="button" id="theme-toggle" aria-pressed="false" hidden>Dark mode</button>
+<div class="toolbar-links"><a class="icon-link" href="/"><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+<path d="M12.5 8h-9m4-4-4 4 4 4"/>
+</svg>Atharv Naphade</a><a href="/contact.html">Contact</a></div>      <button type="button" id="theme-toggle" aria-pressed="false" hidden>Dark mode</button>
     </div>
 <article>
   <header>
 <p class="stack">Node.js</p>    <h1>BBResque</h1>
   </header>
-  <p>BBResque is a Windows utility for bulk-downloading course material from Blackboard. It uses Puppeteer to navigate an authenticated course and Cheerio to extract file links.</p>
-<p><a href="https://github.com/athNdev/BBResque">Source and usage</a></p>
+  <p>Atharv wrote BBResque when the University of Newcastle was moving its learning management system from Blackboard to Canvas ahead of Semester 1, 2022. Saving a course by hand meant opening its folders, downloading individual attachments and rebuilding their hierarchy on disk. BBResque automated that work for students saving course materials they could already access.</p>
+<h2>From course folders to local files</h2>
+<p>The Windows command-line utility opened a Chrome session in which the student signed in and selected a course-materials page. Once the student indicated the page was ready, the program traversed folders and attachment pages. It wrote the files under the Downloads directory and reconstructed the course hierarchy.</p>
+<figure>
+  <a href="/assets/portfolio/bbresque-workflow.webp"><img src="/assets/portfolio/bbresque-workflow.webp" alt="BBResque workflow diagram from a selected Blackboard course page through folder traversal and attachment discovery to a local Downloads tree." width="1200" height="618" loading="lazy"></a>
+  <figcaption>Workflow illustration showing where BBResque replaced repeated navigation and manual filing.</figcaption>
+</figure>
+
+<h2>Implementation and history</h2>
+<p>Puppeteer handled the browser and navigation within the chosen course. Cheerio parsed returned pages to identify downloadable attachments. The command-line process reported its progress, while the download code handled local file placement. Later releases improved folder organisation and fixed failures from special characters and incorrectly encoded paths. Those changes addressed ordinary course naming and folder structures that the initial implementation did not handle reliably.</p>
+<p>The GitHub repository is archived. The MIT-licensed source and npm package remain available as a record of the migration tool. The npm package’s last published version is 1.5.5.</p>
+<p><a href="https://github.com/athNdev/BBResque">Archived source and version history</a> · <a href="https://www.npmjs.com/package/bbresque">npm package</a></p>
 
 </article>
   </main>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Contact · Atharv Naphade</title>
+  <meta name="description" content="Get in touch with Atharv Naphade about a project, role, or collaboration.">
+  <link rel="canonical" href="https://athn.dev/contact.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Atharv Naphade">
+  <meta property="og:title" content="Contact">
+  <meta property="og:description" content="Get in touch with Atharv Naphade about a project, role, or collaboration.">
+  <meta property="og:url" content="https://athn.dev/contact.html">
+  <meta property="og:image" content="https://athn.dev/assets/portfolio/social/contact.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Contact. Get in touch with Atharv Naphade about a project, role, or collaboration.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Contact">
+  <meta name="twitter:description" content="Get in touch with Atharv Naphade about a project, role, or collaboration.">
+  <meta name="twitter:image" content="https://athn.dev/assets/portfolio/social/contact.jpg">
+  <meta name="twitter:image:alt" content="Contact. Get in touch with Atharv Naphade about a project, role, or collaboration.">
+  <script src="/assets/portfolio/theme.js"></script>
+  <link rel="stylesheet" href="/assets/portfolio/style.css">
+<script src="/assets/portfolio/contact.js" defer></script></head>
+<body>
+  <main>
+    <div class="toolbar">
+<div class="toolbar-links"><a class="icon-link" href="/"><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+<path d="M12.5 8h-9m4-4-4 4 4 4"/>
+</svg>Atharv Naphade</a></div>      <button type="button" id="theme-toggle" aria-pressed="false" hidden>Dark mode</button>
+    </div>
+<article class="contact">
+  <h1>Contact</h1>
+  <p>Send me a message about a project, role, or collaboration.</p>
+  <form id="contact-form" action="https://athn.netlify.app/.netlify/functions/send-email" method="post" enctype="multipart/form-data" hidden>
+    <label for="name">Name</label>
+    <input id="name" name="name" autocomplete="name" required>
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" autocomplete="email" required>
+    <label for="message">Message</label>
+    <textarea id="message" name="message" rows="6" required></textarea>
+    <div id="contact-verification" data-sitekey="0x4AAAAAABlEOA5FRU8N8PZc"></div>
+    <div id="contact-verification-status" class="form-message" role="status">Loading verification…</div>
+    <button type="submit" disabled>Send message</button>
+    <div id="contact-success" class="form-message" role="status"></div>
+    <div id="contact-error" class="form-message" role="alert"></div>
+  </form>
+  <p id="contact-js-note" class="contact-alternative">The form needs JavaScript to verify and send messages.</p>
+  <p class="contact-alternative">You can also reach me on <a href="https://www.linkedin.com/in/atharvnaphade/">LinkedIn</a>.</p>
+</article>
+  </main>
+</body>
+</html>

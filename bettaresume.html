@@ -27,15 +27,34 @@
 <body>
   <main>
     <div class="toolbar">
-<a href="/">← Atharv Naphade</a>      <button type="button" id="theme-toggle" aria-pressed="false" hidden>Dark mode</button>
+<div class="toolbar-links"><a class="icon-link" href="/"><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+<path d="M12.5 8h-9m4-4-4 4 4 4"/>
+</svg>Atharv Naphade</a><a href="/contact.html">Contact</a></div>      <button type="button" id="theme-toggle" aria-pressed="false" hidden>Dark mode</button>
     </div>
 <article>
   <header>
 <p class="stack">TypeScript · Next.js</p>    <h1>BettaResume</h1>
   </header>
-  <p>BettaResume is an open-source résumé editor with a live PDF preview alongside the editing form. It supports rich text, reusable templates and targeted variations of a base résumé. Edits save locally first, and a background queue syncs them when a connection is available.</p>
-<p>The project uses Next.js and Tiptap for the editor, with a tRPC API on Cloudflare Workers and a D1 database. The frontend is exported as a static site.</p>
-<p><a href="https://bettaresume.com/">BettaResume</a> · <a href="https://github.com/athNdev/bettaresume">Source and technical documentation</a></p>
+  <p>Atharv built and deployed BettaResume to make a résumé easier to revise and reuse. A job-specific application often needs a different ordering, level of detail or page length. The editor keeps those decisions alongside a live PDF preview so the document can be refined before export.</p>
+<h2>From one résumé to targeted versions</h2>
+<p>In the split-pane editor, users can edit rich text, reorder sections, change templates and adjust layout. A targeted variation can inherit sections from a base résumé and take ownership of sections that need separate wording. The content library also lets a reusable item be placed across résumés and shows when a placement has diverged from the master item. Revision history gives users snapshots to compare and recover.</p>
+<figure>
+  <a href="/assets/portfolio/bettaresume-variants.webp"><img src="/assets/portfolio/bettaresume-variants.webp" alt="BettaResume product illustration showing one master résumé with variants for backend, research and startup roles." width="1200" height="630" loading="lazy"></a>
+  <figcaption>BettaResume’s public product illustration shows how one master résumé branches into role-specific versions.</figcaption>
+</figure>
+
+<p>The project’s public showcase documentation describes a fictional example with a compact one-pager and a longer academic CV. The pair exercises linked and customised sections, reusable content, named revisions, layout settings and PDF output. <a href="https://github.com/athNdev/bettaresume/blob/main/docs/SHOWCASE.md">Showcase documentation</a></p>
+<h2>Editor, preview and storage</h2>
+<p>The Next.js and React frontend is exported as a static site. Tiptap powers rich-text editing, while TypeScript and shared Zod schemas define data used by both the editor and its tRPC API. Cloudflare Workers run that API and Drizzle maps the persisted data to D1, a managed SQLite database. Clerk handles sign-in.</p>
+<figure>
+  <a href="/assets/portfolio/bettaresume-architecture.webp"><img src="/assets/portfolio/bettaresume-architecture.webp" alt="BettaResume architecture diagram showing the React and Tiptap editor feeding live PDF preview and sending queued changes to a tRPC Worker backed by D1." width="1200" height="618" loading="lazy"></a>
+  <figcaption>Architecture illustration. Editing and preview happen in the browser while persistent changes are synced through the Worker API.</figcaption>
+</figure>
+
+<p>An edit updates browser state immediately so preview and interaction stay responsive. The sync queue sends pending changes to the API when the connection is available. The project documents PDF and DOCX export, with PDF preview keeping formatting feedback close to the editing controls.</p>
+<h2>Hosted app and source</h2>
+<p>The hosted editor and the MIT-licensed repository are available publicly. The repository documents its frontend, API, database and self-hosting setup.</p>
+<p><a href="https://bettaresume.com/">Open BettaResume</a> · <a href="https://github.com/athNdev/bettaresume">Source and technical documentation</a></p>
 
 </article>
   </main>
