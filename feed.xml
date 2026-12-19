@@ -24,12 +24,4 @@
     <summary>Fixed how Docker Overrides displayed memory limits in MiB and GiB.</summary>
     <category term="updates" />
   </entry>
-  <entry>
-    <id>https://athn.dev/hello-world.html</id>
-    <title>Hello World: First Experiment</title>
-    <link rel="alternate" href="https://athn.dev/hello-world.html" type="text/html" />
-    <updated>2026-01-30T00:00:00Z</updated>
-    <summary>A first experiment with HTML, CSS and a little JavaScript.</summary>
-    <category term="writing" />
-  </entry>
 </feed>

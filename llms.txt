@@ -21,10 +21,6 @@ Project write-ups, a résumé, release notes and writing.
 - [API Semantic Extensions for OpenAPI](https://athn.dev/api-semantic-extensions.html): OpenAPI rule compiler and evaluator for banking records.
 - [Privacy-Preserving AI Coding Assistant](https://athn.dev/privacy-preserving-ai-coding-assistant.html): A Python prototype that pseudonymises code before sending context to cloud models.
 
-## Writing
-
-- [Hello World: First Experiment](https://athn.dev/hello-world.html): A first experiment with HTML, CSS and a little JavaScript.
-
 ## Project updates
 
 - [Carbon Panel moves to Carbon Mine](https://athn.dev/carbon-panel-publication.html): The repository and GHCR references now point to Carbon Mine.
