@@ -1,6 +1,11 @@
 {% extends "layouts/base.html" %}
 {% from "partials/media.html" import figure %}
 {% from "partials/icons.html" import arrow %}
+{% block scripts %}
+{% if sections|length > 1 %}
+  <link rel="stylesheet" href="{{ 'section-navigation.css' | versioned_asset }}">
+{% endif %}
+{% endblock %}
 {% block body %}
 <article{% if collection == 'projects' %} class="project-detail"{% elif collection == 'profile' %} class="resume-detail"{% endif %}>
   <header>
@@ -9,11 +14,13 @@
     <h1>{{ title }}</h1>
     {% if parent %}<p class="parent"><a href="{{ parent.path }}">{{ parent.title }}</a></p>{% endif %}
   </header>
+  {% if sections|length > 1 %}{% include "partials/section-nav.html" +%}
+  {% endif %}
   {{ body }}
   {% if image and date %}{{ figure(image, alt, caption, width, height) }}{% endif %}
   {% if updates %}
   <section class="related" aria-labelledby="related">
-    <h2 id="related">Updates</h2>
+    <h2 id="related"{% if sections|length > 1 %} tabindex="-1"{% endif %}>Updates</h2>
     <ul>
       {% for update in updates %}
       <li><a href="{{ update.path }}">{{ update.title }}</a> <time datetime="{{ update.date }}">{{ update.date | display_date }}</time></li>
