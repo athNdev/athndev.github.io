@@ -1,0 +1,36 @@
+{% from "partials/icons.html" import arrow %}
+{% macro responsive_image(image, alt, width, height, sizes, lazy=false, priority=false) -%}
+<img src="{{ image | asset }}" alt="{{ alt }}" width="{{ width }}" height="{{ height }}"{% if image in image_sources %} srcset="{{ image_sources[image] }}" sizes="{{ sizes }}"{% endif %}{% if lazy %} loading="lazy"{% endif %}{% if priority %} fetchpriority="high"{% endif %}>
+{%- endmacro %}
+
+{% macro image_mat(image, alt, width, height, sizes, lazy=false, priority=false, native_width=false) -%}
+<span class="image-mat"{% if native_width %} style="--image-width: {{ width }}px"{% endif %}>{{ responsive_image(image, alt, width, height, sizes, lazy=lazy, priority=priority) }}</span>
+{%- endmacro %}
+
+{% macro figure(image, alt, caption, width, height, lazy=false, wide=false) %}
+{% set sizes = '(max-width: 740px) min(calc(88vw - 20px), ' ~ width ~ 'px), ' ~ ([width, 604] | min) ~ 'px' %}
+{% if wide and height * 4 <= width * 3 %}
+  {% set sizes = '(max-width: 980px) calc(88vw - 20px), 834px' %}
+{% endif %}
+<figure class="project-figure{% if height * 4 > width * 3 %} project-figure--tall{% endif %}">
+  <a class="figure-preview" href="{{ image | asset }}" aria-label="Open full-size image. {{ alt }}">
+    {{ image_mat(image, alt, width, height, sizes, lazy=lazy, native_width=height * 4 > width * 3) }}
+    <span class="figure-action" aria-hidden="true">Full-size image{{ arrow('external') }}</span>
+  </a>
+  <figcaption>{{ caption }}</figcaption>
+</figure>
+{% endmacro %}
+
+{% macro flowchart(image, alt, caption, diagram, anchor=none) %}
+<figure{% if anchor %} id="{{ anchor }}"{% endif %} aria-label="{{ alt }}">
+  <div class="diagram">
+    <p class="diagram-title">{{ diagram.title }}</p>
+    <ol>
+      {% for step in diagram.steps %}
+      <li><strong>{{ step.title }}</strong><span>{{ step.description }}</span></li>
+      {% endfor %}
+    </ol>
+  </div>
+  <figcaption>{{ caption }} <a class="figure-action icon-link" href="{{ image | asset }}">Full-size diagram{{ arrow('external') }}</a></figcaption>
+</figure>
+{% endmacro %}

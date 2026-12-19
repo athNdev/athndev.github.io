@@ -1,0 +1,62 @@
+{% extends "layouts/base.html" %}
+{% from "partials/icons.html" import arrow %}
+{% from "partials/media.html" import image_mat %}
+{% from "partials/project-list.html" import project_list %}
+{% block body %}
+<header class="intro">
+  <div>
+    <h1>{{ title }}</h1>
+    <p>{{ description }}</p>
+    <nav aria-label="Profiles and contact">
+      {% for name, url in profiles.items() %}
+      <a class="icon-link" href="{{ url }}" rel="me">{{ name }}{{ arrow('external') }}</a>
+      {% endfor %}
+      <a href="/contact.html">Contact</a>
+    </nav>
+  </div>
+  {% include "partials/lighthouse.html" %}
+</header>
+<section class="home-section projects-section" aria-labelledby="projects">
+  <h2 id="projects">Projects</h2>
+  <div class="project-display{% if featured_project %} project-display--featured{% endif %}">
+    <div>
+      {{ project_list(projects) }}
+      <a class="icon-link project-directory-link" href="/projects.html">All projects{{ arrow('next') }}</a>
+    </div>
+    {% if featured_project %}
+    <figure class="project-plate">
+      {{ image_mat(featured_project.image, featured_project.alt, featured_project.width, featured_project.height,
+          '(max-width: 700px) calc(88vw - 20px), (orientation: landscape) and (max-height: 500px) 39vw, (max-width: 1170px) 46vw, 535px',
+          priority=true) }}
+      <figcaption><strong>{{ featured_project.title }}</strong> <span>{{ featured_project.caption }}</span></figcaption>
+    </figure>
+    {% endif %}
+  </div>
+</section>
+{% if updates %}
+<section class="home-section" aria-labelledby="updates">
+  <h2 id="updates">Updates</h2>
+  <ul class="entries">
+    {% for update in updates %}
+    <li><a class="update" href="{{ update.path }}">
+      <time datetime="{{ update.date }}">{{ update.date | display_date }}</time>
+      <strong>{{ update.title }}</strong>
+      <p>{{ update.description }}</p>
+    </a></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+{% if writing %}
+<section class="home-section" aria-labelledby="writing">
+  <h2 id="writing">Writing</h2>
+  <ul class="entries">
+    {% for post in writing %}
+    <li><a class="post" href="{{ post.path }}">
+      <time datetime="{{ post.date }}">{{ post.date | display_date }}</time><strong>{{ post.title }}</strong>{{ arrow('next') }}
+    </a></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,15 @@
+{% from "partials/icons.html" import arrow %}
+{% macro project_list(projects) %}
+<ul class="entries project-index">
+  {% for project in projects %}
+  <li><a class="row" href="{{ project.path }}">
+    <div class="project-index-copy">
+      <strong>{{ project.title }}</strong>
+      <p>{{ project.description }}</p>
+      <span class="stack">{{ project.stack }}</span>
+    </div>
+    {{ arrow('next') }}
+  </a></li>
+  {% endfor %}
+</ul>
+{% endmacro %}
