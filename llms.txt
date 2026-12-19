@@ -1,0 +1,27 @@
+# Atharv Naphade
+
+> Software engineer in Newcastle, Australia.
+
+Portfolio with software project write-ups, release notes and writing.
+
+## Site
+
+- [Portfolio homepage](https://athn.dev/)
+- [XML sitemap](https://athn.dev/sitemap.xml)
+- [Atom feed](https://athn.dev/feed.xml)
+
+## Projects
+
+- [Carbon Panel](https://athn.dev/carbon-panel.html): Self-hosted Minecraft server management.
+- [Carbon Desktop](https://athn.dev/carbon-desktop.html): A native Minecraft Java launcher in development.
+- [BettaResume](https://athn.dev/bettaresume.html): A résumé builder with live PDF preview.
+- [BBResque](https://athn.dev/bbresque.html): A bulk downloader for Blackboard courses.
+
+## Writing
+
+- [Hello World: First Experiment](https://athn.dev/hello-world.html): A first experiment with HTML, CSS and a little JavaScript.
+
+## Project updates
+
+- [Carbon Panel moves to Carbon Mine](https://athn.dev/carbon-panel-publication.html): Source and release references now point to the Carbon Mine organisation.
+- [Carbon Panel 2.2.1](https://athn.dev/carbon-panel-2-2-1.html): Fixed a unit mix-up in the Docker memory limit.

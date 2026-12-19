@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='utf-8'?>
+<feed xml:lang="en-AU" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://athn.dev/feed.xml</id>
+  <title>Atharv Naphade · Writing and updates</title>
+  <link rel="self" href="https://athn.dev/feed.xml" type="application/atom+xml" />
+  <link rel="alternate" href="https://athn.dev/" type="text/html" />
+  <author>
+    <name>Atharv Naphade</name>
+  </author>
+  <updated>2026-12-19T00:00:00Z</updated>
+  <entry>
+    <id>https://athn.dev/carbon-panel-publication.html</id>
+    <title>Carbon Panel moves to Carbon Mine</title>
+    <link rel="alternate" href="https://athn.dev/carbon-panel-publication.html" type="text/html" />
+    <updated>2026-12-19T00:00:00Z</updated>
+    <summary>Source and release references now point to the Carbon Mine organisation.</summary>
+    <category term="updates" />
+  </entry>
+  <entry>
+    <id>https://athn.dev/carbon-panel-2-2-1.html</id>
+    <title>Carbon Panel 2.2.1</title>
+    <link rel="alternate" href="https://athn.dev/carbon-panel-2-2-1.html" type="text/html" />
+    <updated>2026-12-05T00:00:00Z</updated>
+    <summary>Fixed a unit mix-up in the Docker memory limit.</summary>
+    <category term="updates" />
+  </entry>
+  <entry>
+    <id>https://athn.dev/hello-world.html</id>
+    <title>Hello World: First Experiment</title>
+    <link rel="alternate" href="https://athn.dev/hello-world.html" type="text/html" />
+    <updated>2026-01-30T00:00:00Z</updated>
+    <summary>A first experiment with HTML, CSS and a little JavaScript.</summary>
+    <category term="writing" />
+  </entry>
+</feed>
