@@ -15,7 +15,7 @@
 
     const button = document.getElementById("theme-toggle");
     if (button) {
-      button.setAttribute("aria-pressed", String(choice ? choice === "dark" : preference.matches));
+      button.setAttribute("aria-checked", String(choice ? choice === "dark" : preference.matches));
     }
   };
 
@@ -27,7 +27,7 @@
     button.hidden = false;
     applyTheme();
     button.addEventListener("click", () => {
-      choice = button.getAttribute("aria-pressed") === "true" ? "light" : "dark";
+      choice = button.getAttribute("aria-checked") === "true" ? "light" : "dark";
       try {
         localStorage.setItem(key, choice);
       } catch {
