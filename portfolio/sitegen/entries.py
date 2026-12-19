@@ -1,7 +1,9 @@
 """Load Markdown entries and render article content with the design templates."""
 from datetime import date
+from html.parser import HTMLParser
 import re
 import tomllib
+import unicodedata
 
 from jinja2 import TemplateNotFound
 from markdown_it import MarkdownIt
@@ -46,6 +48,54 @@ def render_article_elements(tokens, entry, templates):
         raise ValueError(f"{slug}: unplaced article elements {', '.join(sorted(unused))}")
 
 
+class ArticleIds(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.ids = {"on-this-page", "related", "theme-toggle"}
+
+    def handle_starttag(self, tag, attrs):
+        self.ids.update(value for name, value in attrs if name == "id" and value)
+
+
+def heading_text(tokens):
+    text = []
+    for token in tokens:
+        if token.type in {"text", "code_inline"}:
+            text.append(token.content)
+        elif token.type in {"softbreak", "hardbreak"}:
+            text.append(" ")
+        elif token.type == "image":
+            text.append(heading_text(token.children or []))
+    return "".join(text)
+
+
+def article_sections(tokens):
+    existing = ArticleIds()
+    for token in tokens:
+        if token.type == "html_block":
+            existing.feed(token.content)
+    existing.close()
+
+    sections = []
+    for index, heading in enumerate(tokens):
+        if heading.type != "heading_open" or heading.tag != "h2" or heading.level != 0:
+            continue
+        label = " ".join(heading_text(tokens[index + 1].children or []).split())
+        if not label:
+            continue
+        title = unicodedata.normalize("NFC", label.casefold())
+        base = re.sub(r"[^\w]+|_+", "-", title).strip("-") or "section"
+        anchor, suffix = base, 2
+        while anchor in existing.ids:
+            anchor = f"{base}-{suffix}"
+            suffix += 1
+        existing.ids.add(anchor)
+        heading.attrSet("id", anchor)
+        heading.attrSet("tabindex", "-1")
+        sections.append((anchor, label))
+    return sections
+
+
 def render_body(body, entry, templates, asset_directory):
     diagrams = entry.get("diagrams", {})
     wide = entry["collection"] == "projects"
@@ -54,6 +104,7 @@ def render_body(body, entry, templates, asset_directory):
     tokens = MARKDOWN.parse(body.strip(), environment)
     figures = templates.get_template("partials/media.html").module
     render_article_elements(tokens, entry, templates)
+    entry["sections"] = article_sections(tokens)
     for index, inline in enumerate(tokens[1:-1], 1):
         opening, closing = tokens[index - 1], tokens[index + 1]
         if inline.type != "inline" or opening.type != "paragraph_open" or closing.type != "paragraph_close":

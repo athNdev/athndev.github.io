@@ -37,6 +37,8 @@ The build publishes each project folder as `/<project-slug>.html` and each updat
 
 Use UTF-8 Markdown with TOML front matter between lines containing `+++`. Each entry has a short `title` and one-sentence `description`. The description supplies page metadata and share-card text, and is also shown in project and update lists. Use lowercase slugs with words separated by hyphens. A project’s slug comes from its folder, such as `example-project/index.md` for `/example-project.html`. A dated entry’s slug comes from its filename. Slugs must be unique across the site. Keep published slugs stable when changing titles or text. `index`, `home`, `projects`, `resume` and `contact` are already reserved or in use. Link between entries with root-relative links such as `[Carbon Panel](/carbon-panel.html)`.
 
+Use level-two Markdown headings (`##`) for the main sections of an article. Two or more sections get an automatic “On this page” index. Section links come from the heading text, with numbered suffixes for repeated headings. Keep published headings stable when their links are in public use.
+
 Write for a public audience. Use sources you can stand behind and say what you built, how it works and where the evidence stops. Keep private contact details, credentials, internal screenshots and confidential datasets out of the public source and generated files. Use screenshots you can publish, or explain the workflow with a diagram and label fictional data.
 
 ### Project

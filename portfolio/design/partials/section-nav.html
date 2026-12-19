@@ -1,0 +1,11 @@
+  <nav class="section-nav" aria-labelledby="on-this-page">
+    <p id="on-this-page">On this page</p>
+    <ul role="list">
+      {% for anchor, label in sections %}
+      <li><a href="#{{ anchor }}">{{ label }}</a></li>
+      {% endfor %}
+      {% if updates %}
+      <li><a href="#related">Updates</a></li>
+      {% endif %}
+    </ul>
+  </nav>
