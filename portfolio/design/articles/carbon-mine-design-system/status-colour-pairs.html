@@ -1,0 +1,30 @@
+{# Source: Carbon Panel tokens.css and features/servers/presentation.ts at 06042b79d. #}
+{% set rows = [
+  ('Running', '#defbe6', '#0e6027', '7.0', '#163b22', '#6fdc8c', '7.3'),
+  ('Starting', '#d0e2ff', '#0043ce', '5.9', '#102a56', '#a6c8ff', '8.3'),
+  ('Stopped', '#e0e0e0', '#393939', '8.7', '#383838', '#c6c6c6', '6.9')
+] %}
+<figure id="status-colour-pairs" aria-labelledby="status-colour-caption">
+  <div class="diagram">
+    <table style="width:100%; border-spacing:0 0.5rem; text-align:left; font:14px/1.5 Arial,sans-serif">
+      <caption class="diagram-title" style="text-align:left">{{ fields.title }}</caption>
+      <thead>
+        <tr><th scope="col">State</th><th scope="col">Light</th><th scope="col">Dark</th></tr>
+      </thead>
+      <tbody>
+        {% for label, light_bg, light_ink, light_ratio, dark_bg, dark_ink, dark_ratio in rows %}
+        <tr>
+          <th scope="row">{{ label }}</th>
+          {% for bg, ink, ratio in [(light_bg, light_ink, light_ratio), (dark_bg, dark_ink, dark_ratio)] %}
+          <td>
+            <span aria-hidden="true" style="display:inline-block; padding:0.125em 0.35em; background:{{ bg }}; color:{{ ink }}; font:600 0.8em/1.6 monospace; text-transform:uppercase">{{ label }}</span>
+            <br>{{ ratio }}:1
+          </td>
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <figcaption id="status-colour-caption">{{ fields.caption }}</figcaption>
+</figure>

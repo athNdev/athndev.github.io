@@ -2,7 +2,7 @@
 title = "API Semantic Extensions for OpenAPI"
 description = "OpenAPI rule compiler and evaluator for banking records."
 stack = "Honours research · OpenAPI · Consumer Data Right"
-order = 5
+order = 6
 category = "Research"
 
 [diagrams."api-semantic-rule-evaluation.webp"]

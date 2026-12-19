@@ -3,10 +3,22 @@ title = "Carbon Mine Design System"
 description = "How IBM Carbon informed Panel and Desktop, and how I keep their UI consistent through shared references, agent workflows and review."
 stack = "UI/UX · Svelte · GPUI"
 category = "Design"
-order = 7
+order = 3
 image = "carbon-design-buttons-light.webp"
 alt = "Light preview from the Carbon Panel design reference, showing primary, secondary, tertiary, ghost and danger buttons, with size and loading examples."
 caption = "Button specimens from the public Carbon Panel design reference. They show the visual contract for the Svelte control."
+
+[elements.status-colour-pairs]
+title = "The same server states in light and dark"
+caption = "Selected status labels and theme pairs from Carbon Panel. The ratios compare the label with its tag fill, rounded to one decimal place."
+
+[diagrams."carbon-design-save-outcomes.webp"]
+title = "What happens to each draft"
+steps = [
+  { title = "Save now", description = "Apply the Description change immediately. Memory remains an unsaved draft and the bar stays visible." },
+  { title = "Schedule for next restart", description = "Confirm the restart window to queue the eligible Memory change. It takes effect at the next restart." },
+  { title = "Undo", description = "Revert the fields that are still in the draft. A saved Description or an already scheduled change stays as it is." },
+]
 
 [diagrams."carbon-design-review-workflow.webp"]
 title = "From a design change to a reviewed screen"
@@ -26,7 +38,15 @@ IBM’s open-source Carbon Design System grew out of the IBM Design Language. Th
 
 In October I established Panel’s own semantic token file and public reference. A rule such as “use the focus ring on an actionable field” can stay the same as the palette changes. The shared roles cover page, card and overlay surfaces, text, focus, boundaries and status. The current Panel guide uses Inter and JetBrains Mono and retains the square geometry and compact spacing from the earlier direction. It documents a four-pixel spacing rhythm and four control heights, with 40 pixels as the default. [October foundation PR](https://github.com/carbon-mine/carbonpanel/pull/318) · [Current design contract](https://github.com/carbon-mine/carbonpanel/blob/main/docs/design-system/README.md)
 
-![Dark preview of the same Panel button specimens, showing filled, outlined and text actions, disabled and loading states.](/assets/portfolio/carbon-design-buttons-dark.webp "The matching dark specimen. Button hierarchy and control sizes carry across themes, while fills, borders and text draw from theme-specific roles.")
+### Buttons that show which action matters
+
+![Dark Panel button specimen with numbered groups for emphasis, control sizes and disabled or loading states.](/assets/portfolio/carbon-design-buttons-dark.webp "Annotated dark specimen from Panel’s public design reference. The light specimen above has the same groups.")
+
+1. **Emphasis.** A blue fill picks out the main action, such as **Create Server**. A neutral fill or text treatment gives supporting actions less weight. The red fill is reserved for an irreversible action, with a label that says what will happen.
+2. **Size.** The 40 px control is the default. Panel also defines 32, 48 and 64 px heights. The same height token makes an icon-only action square, so it can sit next to a labelled action at the same height.
+3. **Busy and focus.** While a request is in flight, the component blocks another activation, exposes the busy state and draws a spinner in the label colour so it stays visible against the fill. Keyboard focus uses a separate outline. Hover and press change the fill without taking over that focus cue.
+
+[Button implementation](https://github.com/carbon-mine/carbonpanel/blob/main/web/carbon-panel/src/lib/components/carbon/CarbonButton.svelte) · [Button reference](https://carbonpanel.dev/design-system/#c-button)
 
 ## States and consequences in Panel
 
@@ -34,11 +54,26 @@ I applied the shared page header and control primitives across Panel’s dashboa
 
 ![Panel showcase dashboard with a cluster heading, a Create Server action and servers grouped by state.](/assets/portfolio/carbon-panel.webp "The public Panel showcase puts the shared header, primary action and labelled status tags together on an operator’s dashboard.")
 
+### Status tags that can be read without colour
+
+The dashboard and server pages use the same mapping between state, label and tone. **Starting** is blue while **Running** is green. **Stopped** and **Unknown** both use gray, so the word is essential. Each tone has a separate text and fill pair in each palette. Panel’s test checks these pairs against a 4.5:1 contrast threshold. [Server state mapping](https://github.com/carbon-mine/carbonpanel/blob/main/web/carbon-panel/src/lib/features/servers/presentation.ts) · [Contrast test](https://github.com/carbon-mine/carbonpanel/blob/main/web/carbon-panel/src/lib/design-system/tokens.test.ts)
+
+```article-element status-colour-pairs
+```
+
+The 20 px tag can sit inside a dense table row. The 24 px version has more room beside a page title. A plain status tag is text. When used as a removable filter, the component adds a separate button with the accessible name “Remove filter”. [Tag reference](https://carbonpanel.dev/design-system/#c-tag)
+
 ![Panel status-tag specimens in multiple colours, with example text and two heights.](/assets/portfolio/carbon-design-status-tags.webp "The Panel reference shows the tag palette and sizes. In the app each tag has a label that describes the resource’s actual state.")
 
-The floating action bar adds a rule specific to server administration. A form may contain a change that can take effect immediately and another that needs a restart. The bar gives each path a label and keeps the remaining draft visible. The public specimen shows a Description edit that can be saved while a Memory change is queued for the next restart. [Floating action bar reference](https://carbonpanel.dev/design-system/#c-floating-action-bar)
+### The save bar separates now from next restart
+
+The floating action bar lists the sections with unsaved edits. A section chip returns the operator to its settings. In the public specimen below, a Description edit can be applied immediately while a Memory change needs a restart. The specimen says **Save available**. Current Panel calls this action **Save now** and lists which fields can save immediately and which need a restart. [Public specimen](https://carbonpanel.dev/design-system/#c-floating-action-bar) · [Mixed-state test](https://github.com/carbon-mine/carbonpanel/blob/06042b79d76d0bba56041b804ada197e61d5b24a/web/carbon-panel/src/lib/components/carbon/CarbonFloatingActionBar.a11y-dom.test.ts#L1770-L1818)
 
 ![Floating action bar specimen for Server Settings with separate Schedule changes, Undo and Save available actions.](/assets/portfolio/carbon-design-action-bar.webp "A public design specimen with example changes. The action labels distinguish what the operator can save now from what needs to be scheduled.")
+
+![Three possible actions for a mixed Description and Memory draft, with the effect of each choice.](/assets/portfolio/carbon-design-save-outcomes.webp "Illustrative mixed draft with no existing scheduled batch. Each row shows a separate choice from the same starting state.")
+
+On narrow screens, the actions stack below the section list. If Memory is the only pending field and needs a restart, the immediate Save action is disabled and scheduling remains available. When a guarded server action is refused because of unsaved settings, the bar receives focus and announces the reason. With reduced motion, the explanation still works without the shake. [Action bar implementation](https://github.com/carbon-mine/carbonpanel/blob/main/web/carbon-panel/src/lib/components/carbon/CarbonFloatingActionBar.svelte)
 
 ## A native interpretation in Desktop
 

@@ -30,7 +30,7 @@ The build publishes each project folder as `/<project-slug>.html` and each updat
 
 | Change | Source | Where it appears |
 | --- | --- | --- |
-| Edit or add a project | [`content/projects/`](content/projects/) | Project page and [full project index](https://athn.dev/projects.html). The four lowest `order` values also appear on the homepage. |
+| Edit or add a project | [`content/projects/`](content/projects/) | Project page and [full project index](https://athn.dev/projects.html). The five lowest `order` values also appear on the homepage. |
 | Add a project update | `content/projects/<project-slug>/updates/` | Its own page, the parent project’s updates, the homepage and the Atom feed. |
 | Add a blog post | `content/writing/` | Its own page, the homepage’s Writing list and the Atom feed. |
 | Edit the public résumé | [`content/profile/resume.md`](content/profile/resume.md) | [`/resume.html`](https://athn.dev/resume.html). Edit this single Markdown file for the public version. This file is the public résumé source. |
@@ -56,7 +56,7 @@ order = 7
 The tool reads timestamps from an export and places files in dated folders.
 ```
 
-To change the homepage feature, set `featured = true` on the project with the lead image you want to show and remove the old flag. If multiple projects qualify, the first by ascending `order` wins. This is independent of which four project links appear on the home page.
+To change the homepage feature, set `featured = true` on the project with the lead image you want to show and remove the old flag. If multiple projects qualify, the first by ascending `order` wins. This is independent of which five project links appear on the home page.
 
 ### Project update
 

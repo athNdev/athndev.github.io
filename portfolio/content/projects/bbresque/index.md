@@ -2,7 +2,7 @@
 title = "BBResque"
 description = "Node.js CLI that mirrors a Blackboard course’s file tree."
 stack = "Node.js"
-order = 4
+order = 5
 repository = "https://github.com/athNdev/BBResque"
 language = "JavaScript"
 
