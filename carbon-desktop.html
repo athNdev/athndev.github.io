@@ -25,7 +25,7 @@
   <meta name="twitter:image:alt" content="Carbon Desktop. A native Minecraft Java launcher in development. Carbon Desktop Home with recent Minecraft instances and a selected instance’s setup details.">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://athn.dev/#website", "@type": "WebSite", "description": "Software engineer in Newcastle, Australia.", "inLanguage": "en-AU", "name": "Atharv Naphade", "publisher": {"@id": "https://athn.dev/#person"}, "url": "https://athn.dev/"}, {"@id": "https://athn.dev/#person", "@type": "Person", "name": "Atharv Naphade", "sameAs": ["https://github.com/athNdev", "https://www.linkedin.com/in/atharvnaphade/"], "url": "https://athn.dev/"}, {"@id": "https://athn.dev/carbon-desktop.html#page", "@type": "WebPage", "description": "A native Minecraft Java launcher in development.", "inLanguage": "en-AU", "isPartOf": {"@id": "https://athn.dev/#website"}, "mainEntity": {"@id": "https://athn.dev/carbon-desktop.html#software"}, "name": "Carbon Desktop", "url": "https://athn.dev/carbon-desktop.html"}, {"@id": "https://athn.dev/carbon-desktop.html#software", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/carbon-mine/carbon-desktop", "description": "A native Minecraft Java launcher in development.", "image": "https://athn.dev/assets/portfolio/carbon-desktop.webp", "mainEntityOfPage": {"@id": "https://athn.dev/carbon-desktop.html#page"}, "name": "Carbon Desktop", "programmingLanguage": "Rust", "url": "https://athn.dev/carbon-desktop.html"}]}</script>
   <script src="/assets/portfolio/theme.js?v=5ffc6df79d47"></script>
-  <link rel="stylesheet" href="/assets/portfolio/style.css?v=104afe7cdf74">
+  <link rel="stylesheet" href="/assets/portfolio/style.css?v=9e0fb61b7b0e">
 </head>
 <body>
   <main class="project-page">
@@ -54,7 +54,7 @@
 <p>The library manages separate profiles with their own game folders, memory settings and starting window sizes. Players can create, edit and clone profiles. The wide desktop layout keeps the library and selected instance visible together. In a narrow window, a dedicated instance view has separate navigation back to the library.</p>
 <figure class="project-figure project-figure--tall">
   <a class="figure-preview" href="/assets/portfolio/carbon-desktop-library.webp" aria-label="Open full-size image. Carbon Desktop’s wide library with a searchable list of local instances next to actions and setup information for the selected instance.">
-    <span class="image-mat"><img src="/assets/portfolio/carbon-desktop-library.webp" alt="Carbon Desktop’s wide library with a searchable list of local instances next to actions and setup information for the selected instance." width="1030" height="781" srcset="/assets/portfolio/carbon-desktop-library-320.webp 320w, /assets/portfolio/carbon-desktop-library-480.webp 480w, /assets/portfolio/carbon-desktop-library-720.webp 720w, /assets/portfolio/carbon-desktop-library.webp 1030w" sizes="(max-width: 740px) calc(88vw - 20px), 604px" loading="lazy"></span>
+    <span class="image-mat" style="--image-width: 1030px"><img src="/assets/portfolio/carbon-desktop-library.webp" alt="Carbon Desktop’s wide library with a searchable list of local instances next to actions and setup information for the selected instance." width="1030" height="781" srcset="/assets/portfolio/carbon-desktop-library-320.webp 320w, /assets/portfolio/carbon-desktop-library-480.webp 480w, /assets/portfolio/carbon-desktop-library-720.webp 720w, /assets/portfolio/carbon-desktop-library.webp 1030w" sizes="(max-width: 740px) min(calc(88vw - 20px), 1030px), 604px" loading="lazy"></span>
     <span class="figure-action" aria-hidden="true">Full-size image<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
 <path d="M4 12 12 4M5 4h7v7"/>
 </svg></span>
@@ -62,11 +62,23 @@
   <figcaption>The selected instance is open beside the library in the wide layout.</figcaption>
 </figure>
 
-<p>Before downloading, the install review lists what the instance needs and its download size. The launcher then fetches version files from Mojang and prepares a matching Eclipse Temurin JDK in application storage. Progress and cancellation are available during setup, and installed files can be checked offline later. Local Modrinth pack import reviews a <code>.mrpack</code> archive, copies its overrides into a separate instance and records the loader or dependencies still required.</p>
+<p>On the narrower view, <strong>Review install</strong> is the next step for an instance that has no game files. The review lists what the instance needs and its download size before the player starts downloading.</p>
+<figure class="project-figure project-figure--tall">
+  <a class="figure-preview" href="/assets/portfolio/carbon-desktop-instance-setup.webp" aria-label="Open full-size image. Narrow Carbon Desktop window showing a vanilla instance marked Setup required, with Review install and details for the managed JDK and game files.">
+    <span class="image-mat" style="--image-width: 386px"><img src="/assets/portfolio/carbon-desktop-instance-setup.webp" alt="Narrow Carbon Desktop window showing a vanilla instance marked Setup required, with Review install and details for the managed JDK and game files." width="386" height="713" srcset="/assets/portfolio/carbon-desktop-instance-setup-320.webp 320w, /assets/portfolio/carbon-desktop-instance-setup.webp 386w" sizes="(max-width: 740px) min(calc(88vw - 20px), 386px), 386px" loading="lazy"></span>
+    <span class="figure-action" aria-hidden="true">Full-size image<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+<path d="M4 12 12 4M5 4h7v7"/>
+</svg></span>
+  </a>
+  <figcaption>A narrow desktop window before preparation. The sample instance has no game files yet.</figcaption>
+</figure>
+
+<p>The launcher then fetches version files from Mojang and prepares a matching Eclipse Temurin JDK in application storage. Progress and cancellation are available during setup, and installed files can be checked offline later. Local Modrinth pack import reviews a <code>.mrpack</code> archive, copies its overrides into a separate instance and records the loader or dependencies still required.</p>
 <h2>GPUI and the Rust crates</h2>
 <p>The GPUI application is the active frontend. Rust crates separate profile storage, Java runtime preparation, vanilla game files and pack import from the desktop presentation. The earlier Svelte/Tauri shell remains in the repository as a design reference. Current GPUI builds have native file pickers, keyboard navigation and system, light and dark appearance settings.</p>
 <h2>Development preview</h2>
-<p>Windows x64 and Linux x64 support managed runtime and vanilla file preparation. macOS and ARM64 are build targets with runtime work still in progress. Play opens the setup and account checks. Protected game launch, authenticated multiplayer and complete mod-loader installation remain in development.</p>
+<p>The development build implements managed runtime and vanilla file preparation for Windows x64 and Linux x64. The linked acceptance matrix separates fixture and CI evidence from physical-host runs, and does not record a physical Windows or native Linux pass for the tested build. macOS and ARM64 are build targets with runtime work still in progress.</p>
+<p>Play opens the setup and account checks. Protected game launch, authenticated multiplayer and complete mod-loader installation remain in development.</p>
 <p><a href="https://github.com/carbon-mine/carbon-desktop">Source and project status</a> · <a href="https://carbon-mine.github.io/carbon-desktop/docs/">Documentation</a> · <a href="https://github.com/carbon-mine/carbon-desktop/blob/main/docs/acceptance-matrix.md">Acceptance matrix</a></p>
 
   <footer class="entry-footer"><a class="icon-link" href="/projects.html"><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false">

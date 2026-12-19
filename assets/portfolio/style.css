@@ -250,4 +250,5 @@ article li + li { margin-top: 6px; }
 .project-detail > figure { margin: 12px 0 30px; }
 .project-detail > .project-figure:not(.project-figure--tall) { grid-column: wide; }
 .project-detail > ul, .project-detail > ol { margin-block: 0 22px; }
+.project-figure--tall .image-mat { max-width: calc(var(--image-width) + 2 * var(--mat-inset) + 2px); }
 .project-detail figcaption { max-width: 630px; }
