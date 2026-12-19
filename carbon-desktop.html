@@ -4,26 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Carbon Desktop · Atharv Naphade</title>
-  <meta name="description" content="A native Minecraft Java launcher in development.">
+  <meta name="description" content="Rust and GPUI launcher for Minecraft Java, in development.">
   <meta name="robots" content="max-image-preview:large">
   <link rel="canonical" href="https://athn.dev/carbon-desktop.html">
   <link rel="alternate" type="application/atom+xml" title="Writing and project updates" href="https://athn.dev/feed.xml">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Atharv Naphade">
   <meta property="og:title" content="Carbon Desktop">
-  <meta property="og:description" content="A native Minecraft Java launcher in development.">
+  <meta property="og:description" content="Rust and GPUI launcher for Minecraft Java, in development.">
   <meta property="og:url" content="https://athn.dev/carbon-desktop.html">
   <meta property="og:image" content="https://athn.dev/assets/portfolio/social/carbon-desktop.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Carbon Desktop. A native Minecraft Java launcher in development. Carbon Desktop Home with recent Minecraft instances and a selected instance’s setup details.">
+  <meta property="og:image:alt" content="Carbon Desktop. Rust and GPUI launcher for Minecraft Java, in development. Carbon Desktop Home with recent Minecraft instances and a selected instance’s setup details.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Carbon Desktop">
-  <meta name="twitter:description" content="A native Minecraft Java launcher in development.">
+  <meta name="twitter:description" content="Rust and GPUI launcher for Minecraft Java, in development.">
   <meta name="twitter:image" content="https://athn.dev/assets/portfolio/social/carbon-desktop.jpg">
-  <meta name="twitter:image:alt" content="Carbon Desktop. A native Minecraft Java launcher in development. Carbon Desktop Home with recent Minecraft instances and a selected instance’s setup details.">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://athn.dev/#website", "@type": "WebSite", "description": "Software engineer in Newcastle, Australia.", "inLanguage": "en-AU", "name": "Atharv Naphade", "publisher": {"@id": "https://athn.dev/#person"}, "url": "https://athn.dev/"}, {"@id": "https://athn.dev/#person", "@type": "Person", "name": "Atharv Naphade", "sameAs": ["https://github.com/athNdev", "https://www.linkedin.com/in/atharvnaphade/"], "url": "https://athn.dev/"}, {"@id": "https://athn.dev/carbon-desktop.html#page", "@type": "WebPage", "description": "A native Minecraft Java launcher in development.", "inLanguage": "en-AU", "isPartOf": {"@id": "https://athn.dev/#website"}, "mainEntity": {"@id": "https://athn.dev/carbon-desktop.html#software"}, "name": "Carbon Desktop", "url": "https://athn.dev/carbon-desktop.html"}, {"@id": "https://athn.dev/carbon-desktop.html#software", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/carbon-mine/carbon-desktop", "description": "A native Minecraft Java launcher in development.", "image": "https://athn.dev/assets/portfolio/carbon-desktop.webp", "mainEntityOfPage": {"@id": "https://athn.dev/carbon-desktop.html#page"}, "name": "Carbon Desktop", "programmingLanguage": "Rust", "url": "https://athn.dev/carbon-desktop.html"}]}</script>
+  <meta name="twitter:image:alt" content="Carbon Desktop. Rust and GPUI launcher for Minecraft Java, in development. Carbon Desktop Home with recent Minecraft instances and a selected instance’s setup details.">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://athn.dev/#website", "@type": "WebSite", "description": "Software engineer in Newcastle, Australia.", "inLanguage": "en-AU", "name": "Atharv Naphade", "publisher": {"@id": "https://athn.dev/#person"}, "url": "https://athn.dev/"}, {"@id": "https://athn.dev/#person", "@type": "Person", "name": "Atharv Naphade", "sameAs": ["https://github.com/athNdev", "https://www.linkedin.com/in/atharvnaphade/"], "url": "https://athn.dev/"}, {"@id": "https://athn.dev/carbon-desktop.html#page", "@type": "WebPage", "description": "Rust and GPUI launcher for Minecraft Java, in development.", "inLanguage": "en-AU", "isPartOf": {"@id": "https://athn.dev/#website"}, "mainEntity": {"@id": "https://athn.dev/carbon-desktop.html#software"}, "name": "Carbon Desktop", "url": "https://athn.dev/carbon-desktop.html"}, {"@id": "https://athn.dev/carbon-desktop.html#software", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/carbon-mine/carbon-desktop", "description": "Rust and GPUI launcher for Minecraft Java, in development.", "image": "https://athn.dev/assets/portfolio/carbon-desktop.webp", "mainEntityOfPage": {"@id": "https://athn.dev/carbon-desktop.html#page"}, "name": "Carbon Desktop", "programmingLanguage": "Rust", "url": "https://athn.dev/carbon-desktop.html"}]}</script>
   <script src="/assets/portfolio/theme.js?v=9c78e8094a92"></script>
   <link rel="stylesheet" href="/assets/portfolio/style.css?v=cfc9f071558f">
 </head>
@@ -77,7 +77,10 @@
 
 <p>The launcher then fetches version files from Mojang and prepares a matching Eclipse Temurin JDK in application storage. Progress and cancellation are available during setup, and installed files can be checked offline later. Local Modrinth pack import reviews a <code>.mrpack</code> archive, copies its overrides into a separate instance and records the loader or dependencies still required.</p>
 <h2>GPUI and the Rust crates</h2>
-<p>The GPUI application is the active frontend. Rust crates separate profile storage, Java runtime preparation, vanilla game files and pack import from the desktop presentation. The earlier Svelte/Tauri shell remains in the repository as a design reference. Current GPUI builds have native file pickers, keyboard navigation and system, light and dark appearance settings.</p>
+<p>The GPUI application handles the desktop interface. The Rust workspace keeps profiles, Java runtime preparation, vanilla game files and pack import in separate crates. The setup crate coordinates preparation without putting download and installation logic into the GPUI views. The earlier Svelte/Tauri shell remains in the repository as a design reference. Current GPUI builds have native file pickers, keyboard navigation and system, light and dark appearance settings.</p>
+<h2>Build and fixture checks</h2>
+<p>Hosted CI builds the GPUI launcher and tests the locked Rust workspace across six targets. Windows and Linux each have x64 and ARM64 lanes, and macOS has Intel and Apple Silicon lanes. The workflow checks the regression matrix and Rust formatting, and runs Clippy. The Windows x64 lane checks GPUI startup and the Windows UI Automation tree. Linux x64 checks its AT-SPI tree under a hosted virtual display. Those checks exercise the launcher and accessibility plumbing on CI runners.</p>
+<p>The <a href="https://github.com/carbon-mine/carbon-desktop/actions/runs/50486749673">December 19 CI run</a> passed on all six targets. The acceptance matrix tracks physical-host journeys separately, including preparing game files and verifying them offline, so the CI result has a specific scope. <a href="https://github.com/carbon-mine/carbon-desktop/blob/main/.github/workflows/desktop-ci.yml">Desktop CI workflow</a></p>
 <h2>Development preview</h2>
 <p>The development build implements managed runtime and vanilla file preparation for Windows x64 and Linux x64. The linked acceptance matrix separates fixture and CI evidence from physical-host runs, and does not record a physical Windows or native Linux pass for the tested build. macOS and ARM64 are build targets with runtime work still in progress.</p>
 <p>Play opens the setup and account checks. Protected game launch, authenticated multiplayer and complete mod-loader installation remain in development.</p>

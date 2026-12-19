@@ -4,26 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>BBResque · Atharv Naphade</title>
-  <meta name="description" content="Download a Blackboard course’s files in their original folder structure.">
+  <meta name="description" content="Node.js CLI that mirrors a Blackboard course’s file tree.">
   <meta name="robots" content="max-image-preview:large">
   <link rel="canonical" href="https://athn.dev/bbresque.html">
   <link rel="alternate" type="application/atom+xml" title="Writing and project updates" href="https://athn.dev/feed.xml">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Atharv Naphade">
   <meta property="og:title" content="BBResque">
-  <meta property="og:description" content="Download a Blackboard course’s files in their original folder structure.">
+  <meta property="og:description" content="Node.js CLI that mirrors a Blackboard course’s file tree.">
   <meta property="og:url" content="https://athn.dev/bbresque.html">
   <meta property="og:image" content="https://athn.dev/assets/portfolio/social/bbresque.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="BBResque. Download a Blackboard course’s files in their original folder structure.">
+  <meta property="og:image:alt" content="BBResque. Node.js CLI that mirrors a Blackboard course’s file tree.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="BBResque">
-  <meta name="twitter:description" content="Download a Blackboard course’s files in their original folder structure.">
+  <meta name="twitter:description" content="Node.js CLI that mirrors a Blackboard course’s file tree.">
   <meta name="twitter:image" content="https://athn.dev/assets/portfolio/social/bbresque.jpg">
-  <meta name="twitter:image:alt" content="BBResque. Download a Blackboard course’s files in their original folder structure.">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://athn.dev/#website", "@type": "WebSite", "description": "Software engineer in Newcastle, Australia.", "inLanguage": "en-AU", "name": "Atharv Naphade", "publisher": {"@id": "https://athn.dev/#person"}, "url": "https://athn.dev/"}, {"@id": "https://athn.dev/#person", "@type": "Person", "name": "Atharv Naphade", "sameAs": ["https://github.com/athNdev", "https://www.linkedin.com/in/atharvnaphade/"], "url": "https://athn.dev/"}, {"@id": "https://athn.dev/bbresque.html#page", "@type": "WebPage", "description": "Download a Blackboard course\u2019s files in their original folder structure.", "inLanguage": "en-AU", "isPartOf": {"@id": "https://athn.dev/#website"}, "mainEntity": {"@id": "https://athn.dev/bbresque.html#software"}, "name": "BBResque", "url": "https://athn.dev/bbresque.html"}, {"@id": "https://athn.dev/bbresque.html#software", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/athNdev/BBResque", "description": "Download a Blackboard course\u2019s files in their original folder structure.", "mainEntityOfPage": {"@id": "https://athn.dev/bbresque.html#page"}, "name": "BBResque", "programmingLanguage": "JavaScript", "url": "https://athn.dev/bbresque.html"}]}</script>
+  <meta name="twitter:image:alt" content="BBResque. Node.js CLI that mirrors a Blackboard course’s file tree.">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://athn.dev/#website", "@type": "WebSite", "description": "Software engineer in Newcastle, Australia.", "inLanguage": "en-AU", "name": "Atharv Naphade", "publisher": {"@id": "https://athn.dev/#person"}, "url": "https://athn.dev/"}, {"@id": "https://athn.dev/#person", "@type": "Person", "name": "Atharv Naphade", "sameAs": ["https://github.com/athNdev", "https://www.linkedin.com/in/atharvnaphade/"], "url": "https://athn.dev/"}, {"@id": "https://athn.dev/bbresque.html#page", "@type": "WebPage", "description": "Node.js CLI that mirrors a Blackboard course\u2019s file tree.", "inLanguage": "en-AU", "isPartOf": {"@id": "https://athn.dev/#website"}, "mainEntity": {"@id": "https://athn.dev/bbresque.html#software"}, "name": "BBResque", "url": "https://athn.dev/bbresque.html"}, {"@id": "https://athn.dev/bbresque.html#software", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/athNdev/BBResque", "description": "Node.js CLI that mirrors a Blackboard course\u2019s file tree.", "mainEntityOfPage": {"@id": "https://athn.dev/bbresque.html#page"}, "name": "BBResque", "programmingLanguage": "JavaScript", "url": "https://athn.dev/bbresque.html"}]}</script>
   <script src="/assets/portfolio/theme.js?v=9c78e8094a92"></script>
   <link rel="stylesheet" href="/assets/portfolio/style.css?v=cfc9f071558f">
 </head>
@@ -60,8 +60,8 @@
 </figure>
 
 <h2>Browser automation and releases</h2>
-<p>Puppeteer handled the browser and navigation within the chosen course. Cheerio parsed returned pages to identify downloadable attachments. The command-line process reported its progress, while the download code handled local file placement. Later releases improved folder organisation and fixed failures from special characters and incorrectly encoded paths.</p>
-<p>The GitHub repository is archived. The MIT-licensed source and npm package are still available. The last npm release was 1.5.5.</p>
+<p>Puppeteer handled navigation inside the student’s signed-in Chrome session. Cheerio parsed the course pages to find folder and attachment links. Folder discovery could recurse into another level of the course tree, and separate browser tabs could handle those discoveries concurrently. The download code streamed file bodies to disk, created folders as needed and reported each file in the terminal. The scope was the selected course-materials page and the folder tree reachable from it. <a href="https://github.com/athNdev/BBResque/blob/main/folder_pages_crawler.js">Folder crawler</a> · <a href="https://github.com/athNdev/BBResque/blob/main/downloadFile.js">Download writer</a></p>
+<p>I packaged the tool as an npm command for Windows. Later releases improved folder organisation and fixed failures from special characters and incorrectly encoded paths. The GitHub repository is archived. The MIT-licensed source and package remain available, with 1.5.5 as the last npm release. <a href="https://github.com/athNdev/BBResque/blob/main/package.json">Package manifest</a></p>
 <p><a href="https://github.com/athNdev/BBResque">Archived source and version history</a> · <a href="https://www.npmjs.com/package/bbresque">npm package</a></p>
 
   <footer class="entry-footer"><a class="icon-link" href="/projects.html"><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false">

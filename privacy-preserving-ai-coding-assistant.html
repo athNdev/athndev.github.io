@@ -61,7 +61,10 @@
 </figure>
 
 <h2>Approval before requests or edits</h2>
-<p>I added a gateway that checked credentials, recorded activity in an audit log and required human approval before a cloud request or file change. The gateway failed closed, blocking the request or file change when a check failed. Permission to send context and permission to change a file were separate decisions. The prototype explored that approval model and the use of pseudonyms. It did not establish a general privacy guarantee for cloud coding assistants.</p>
+<p>I added a gateway that checked credentials, recorded activity in an audit log and required human approval before a cloud request or file change. The gateway failed closed, blocking the request or file change when a check failed. Permission to send context and permission to change a file were separate decisions. This let me exercise the two approval paths separately.</p>
+<h2>Offline checks and fixture comparisons</h2>
+<p>The prototype’s automated tests can exercise the round trip from context preparation to a proposed change offline. The evaluation harness runs coding fixtures under three conditions: a local model, the pseudonymised workflow, and a direct-cloud baseline on the fixture. It records whether the proposed fix passes the fixture checks and keeps blocked requests separate from baseline errors.</p>
+<p>These were controlled prototype exercises. They cover specific fixtures and approval paths. The experiments did not establish production effectiveness or a general privacy guarantee.</p>
 <p><a href="/resume.html">Education and scholarships</a></p>
 
   <footer class="entry-footer"><a class="icon-link" href="/projects.html"><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false">

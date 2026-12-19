@@ -14,11 +14,11 @@ Project write-ups, a résumé, release notes and writing.
 
 ## Projects
 
-- [Carbon Panel](https://athn.dev/carbon-panel.html): Manage Minecraft servers on local and remote Docker hosts.
-- [Carbon Desktop](https://athn.dev/carbon-desktop.html): A native Minecraft Java launcher in development.
-- [BettaResume](https://athn.dev/bettaresume.html): A résumé builder with live PDF preview.
-- [BBResque](https://athn.dev/bbresque.html): Download a Blackboard course’s files in their original folder structure.
-- [API Semantic Extensions for OpenAPI](https://athn.dev/api-semantic-extensions.html): Honours research on checking business rules, permissions and timing constraints in banking APIs.
+- [Carbon Panel](https://athn.dev/carbon-panel.html): Go control plane for Minecraft servers across Docker hosts.
+- [Carbon Desktop](https://athn.dev/carbon-desktop.html): Rust and GPUI launcher for Minecraft Java, in development.
+- [BettaResume](https://athn.dev/bettaresume.html): Résumé editor with local Typst rendering and cloud sync.
+- [BBResque](https://athn.dev/bbresque.html): Node.js CLI that mirrors a Blackboard course’s file tree.
+- [API Semantic Extensions for OpenAPI](https://athn.dev/api-semantic-extensions.html): OpenAPI rule compiler and evaluator for banking records.
 - [Privacy-Preserving AI Coding Assistant](https://athn.dev/privacy-preserving-ai-coding-assistant.html): A Python prototype that pseudonymises code before sending context to cloud models.
 
 ## Writing

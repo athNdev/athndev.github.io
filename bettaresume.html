@@ -4,26 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>BettaResume · Atharv Naphade</title>
-  <meta name="description" content="A résumé builder with live PDF preview.">
+  <meta name="description" content="Résumé editor with local Typst rendering and cloud sync.">
   <meta name="robots" content="max-image-preview:large">
   <link rel="canonical" href="https://athn.dev/bettaresume.html">
   <link rel="alternate" type="application/atom+xml" title="Writing and project updates" href="https://athn.dev/feed.xml">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Atharv Naphade">
   <meta property="og:title" content="BettaResume">
-  <meta property="og:description" content="A résumé builder with live PDF preview.">
+  <meta property="og:description" content="Résumé editor with local Typst rendering and cloud sync.">
   <meta property="og:url" content="https://athn.dev/bettaresume.html">
   <meta property="og:image" content="https://athn.dev/assets/portfolio/social/bettaresume.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="BettaResume. A résumé builder with live PDF preview.">
+  <meta property="og:image:alt" content="BettaResume. Résumé editor with local Typst rendering and cloud sync.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="BettaResume">
-  <meta name="twitter:description" content="A résumé builder with live PDF preview.">
+  <meta name="twitter:description" content="Résumé editor with local Typst rendering and cloud sync.">
   <meta name="twitter:image" content="https://athn.dev/assets/portfolio/social/bettaresume.jpg">
-  <meta name="twitter:image:alt" content="BettaResume. A résumé builder with live PDF preview.">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://athn.dev/#website", "@type": "WebSite", "description": "Software engineer in Newcastle, Australia.", "inLanguage": "en-AU", "name": "Atharv Naphade", "publisher": {"@id": "https://athn.dev/#person"}, "url": "https://athn.dev/"}, {"@id": "https://athn.dev/#person", "@type": "Person", "name": "Atharv Naphade", "sameAs": ["https://github.com/athNdev", "https://www.linkedin.com/in/atharvnaphade/"], "url": "https://athn.dev/"}, {"@id": "https://athn.dev/bettaresume.html#page", "@type": "WebPage", "description": "A r\u00e9sum\u00e9 builder with live PDF preview.", "inLanguage": "en-AU", "isPartOf": {"@id": "https://athn.dev/#website"}, "mainEntity": {"@id": "https://athn.dev/bettaresume.html#software"}, "name": "BettaResume", "url": "https://athn.dev/bettaresume.html"}, {"@id": "https://athn.dev/bettaresume.html#software", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/athNdev/bettaresume", "description": "A r\u00e9sum\u00e9 builder with live PDF preview.", "mainEntityOfPage": {"@id": "https://athn.dev/bettaresume.html#page"}, "name": "BettaResume", "programmingLanguage": "TypeScript", "url": "https://athn.dev/bettaresume.html"}]}</script>
+  <meta name="twitter:image:alt" content="BettaResume. Résumé editor with local Typst rendering and cloud sync.">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://athn.dev/#website", "@type": "WebSite", "description": "Software engineer in Newcastle, Australia.", "inLanguage": "en-AU", "name": "Atharv Naphade", "publisher": {"@id": "https://athn.dev/#person"}, "url": "https://athn.dev/"}, {"@id": "https://athn.dev/#person", "@type": "Person", "name": "Atharv Naphade", "sameAs": ["https://github.com/athNdev", "https://www.linkedin.com/in/atharvnaphade/"], "url": "https://athn.dev/"}, {"@id": "https://athn.dev/bettaresume.html#page", "@type": "WebPage", "description": "R\u00e9sum\u00e9 editor with local Typst rendering and cloud sync.", "inLanguage": "en-AU", "isPartOf": {"@id": "https://athn.dev/#website"}, "mainEntity": {"@id": "https://athn.dev/bettaresume.html#software"}, "name": "BettaResume", "url": "https://athn.dev/bettaresume.html"}, {"@id": "https://athn.dev/bettaresume.html#software", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/athNdev/bettaresume", "description": "R\u00e9sum\u00e9 editor with local Typst rendering and cloud sync.", "mainEntityOfPage": {"@id": "https://athn.dev/bettaresume.html#page"}, "name": "BettaResume", "programmingLanguage": "TypeScript", "url": "https://athn.dev/bettaresume.html"}]}</script>
   <script src="/assets/portfolio/theme.js?v=9c78e8094a92"></script>
   <link rel="stylesheet" href="/assets/portfolio/style.css?v=cfc9f071558f">
 </head>
@@ -57,12 +57,13 @@
 
 <p>The showcase uses two fictional documents. A one-page résumé uses the compact template, and an academic CV built from it uses a two-page target. Both reuse the Projects item from the content library. The longer CV customises its copy, so the editor marks it as different from the original. The showcase also includes named revisions to compare and restore, and a PDF export to check how those choices appear on the page. <a href="https://github.com/athNdev/bettaresume/blob/main/docs/SHOWCASE.md">Showcase documentation</a></p>
 <h2>Editor, preview and storage</h2>
-<p>The Next.js and React frontend is exported as a static site. Tiptap powers rich-text editing, while TypeScript and shared Zod schemas define data used by both the editor and its tRPC API. Cloudflare Workers run that API and Drizzle maps the persisted data to D1, a managed SQLite database. Clerk handles sign-in.</p>
+<p>The Next.js and React frontend is exported as a static site. Tiptap powers rich-text editing. A shared TypeScript package defines Zod schemas used by the editor and its tRPC API. Cloudflare Workers run that API and Drizzle maps the persisted data to D1, a managed SQLite database. Clerk handles sign-in.</p>
+<p>Typst runs through WebAssembly in the browser. The editor compiles the current document to SVG pages for the preview and uses the same compiler for PDF export. The DOCX exporter is a separate path. <a href="https://github.com/athNdev/bettaresume/blob/main/src/lib/typst/compiler.ts">Typst compiler</a> · <a href="https://github.com/athNdev/bettaresume/blob/main/src/lib/export/docx.ts">DOCX exporter</a></p>
 <figure aria-label="BettaResume architecture diagram showing the React and Tiptap editor feeding live PDF preview and sending queued changes to a tRPC Worker backed by D1.">
   <div class="diagram">
     <p class="diagram-title">BettaResume data flow</p>
     <ol>
-      <li><strong>Edit and preview</strong><span>React and Tiptap keep editing and PDF preview in the browser.</span></li>
+      <li><strong>Edit and render locally</strong><span>React and Tiptap handle edits. Typst runs in the browser to render the document.</span></li>
       <li><strong>Sync the edit</strong><span>The browser queues changes and sends them to the tRPC API when connected.</span></li>
       <li><strong>Store the document</strong><span>The Cloudflare Worker uses Drizzle to persist résumés, sections and versions in D1.</span></li>
     </ol>
@@ -73,8 +74,9 @@
 </figure>
 
 <p>The queue sends pending edits when a connection is available. The project documents PDF and DOCX exports.</p>
-<h2>Hosted app and source</h2>
-<p>The MIT-licensed repository documents the frontend, API, database and self-hosting setup.</p>
+<h2>Test the editor and ship the schema</h2>
+<p>CI builds the shared types, checks the frontend and API, runs their tests and checks for Drizzle migration drift. The responsive workflow seeds local D1, starts the Worker and Next.js development servers and runs browser checks at seven viewport sizes, from 360 × 640 to 1440 × 900. That stack lets the browser exercise the editor against a real local API and database fixture. <a href="https://github.com/athNdev/bettaresume/blob/main/.github/workflows/ci.yml">CI workflow</a> · <a href="https://github.com/athNdev/bettaresume/blob/main/.github/workflows/responsive.yml">Responsive workflow</a></p>
+<p>The deploy workflow sends the static frontend to GitHub Pages. Its Worker job applies D1 migrations before deploying the API, so the Worker starts against the schema it expects. The MIT-licensed repository documents the frontend, API, database and self-hosting setup. <a href="https://github.com/athNdev/bettaresume/blob/main/.github/workflows/cd.yml">Deploy workflow</a></p>
 <p><a href="https://bettaresume.com/">Open BettaResume</a> · <a href="https://github.com/athNdev/bettaresume">Source and technical documentation</a></p>
 
   <footer class="entry-footer"><a class="icon-link" href="/projects.html"><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
