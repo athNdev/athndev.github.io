@@ -21,9 +21,9 @@
   <meta name="twitter:description" content="Get in touch with Atharv Naphade about a project, role, or collaboration.">
   <meta name="twitter:image" content="https://athn.dev/assets/portfolio/social/contact.jpg">
   <meta name="twitter:image:alt" content="Contact. Get in touch with Atharv Naphade about a project, role, or collaboration.">
-  <script src="/assets/portfolio/theme.js"></script>
-  <link rel="stylesheet" href="/assets/portfolio/style.css">
-<script src="/assets/portfolio/contact.js" defer></script></head>
+  <script src="/assets/portfolio/theme.js?v=5ffc6df79d47"></script>
+  <link rel="stylesheet" href="/assets/portfolio/style.css?v=ab721abea9c2">
+<script src="/assets/portfolio/contact.js?v=b731db9d7691" defer></script></head>
 <body>
   <main>
     <div class="toolbar">
@@ -40,12 +40,12 @@
     <label for="email">Email</label>
     <input id="email" name="email" type="email" autocomplete="email" required>
     <label for="message">Message</label>
-    <textarea id="message" name="message" rows="6" required></textarea>
+    <textarea id="message" name="message" rows="5" required></textarea>
     <div id="contact-verification" data-sitekey="0x4AAAAAABlEOA5FRU8N8PZc"></div>
     <div id="contact-verification-status" class="form-message" role="status">Loading verification…</div>
-    <button type="submit" disabled>Send message</button>
-    <div id="contact-success" class="form-message" role="status"></div>
-    <div id="contact-error" class="form-message" role="alert"></div>
+    <button type="submit" aria-describedby="contact-verification-status" disabled>Send message</button>
+    <div id="contact-success" class="form-message" role="status" tabindex="-1"></div>
+    <div id="contact-error" class="form-message" role="alert" tabindex="-1"></div>
   </form>
   <p id="contact-js-note" class="contact-alternative">The form needs JavaScript to verify and send messages.</p>
   <p class="contact-alternative">You can also reach me on <a href="https://www.linkedin.com/in/atharvnaphade/">LinkedIn</a>.</p>

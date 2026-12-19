@@ -21,8 +21,8 @@
   <meta name="twitter:description" content="Self-hosted Minecraft server management.">
   <meta name="twitter:image" content="https://athn.dev/assets/portfolio/social/carbon-panel.jpg">
   <meta name="twitter:image:alt" content="Carbon Panel. Self-hosted Minecraft server management. Carbon Panel dashboard showing cluster CPU and memory, host health, and Minecraft servers grouped by status.">
-  <script src="/assets/portfolio/theme.js"></script>
-  <link rel="stylesheet" href="/assets/portfolio/style.css">
+  <script src="/assets/portfolio/theme.js?v=5ffc6df79d47"></script>
+  <link rel="stylesheet" href="/assets/portfolio/style.css?v=ab721abea9c2">
 </head>
 <body>
   <main>
@@ -35,18 +35,28 @@
   <header>
 <p class="stack">Go · Docker</p>    <h1>Carbon Panel</h1>
   </header>
+  <p>Carbon Panel is an open-source control panel for Minecraft servers running on hardware you manage. It brings the work around a server into one console, from picking a loader and editing settings to updating a pack, inspecting a world and restoring a backup. Atharv maintains the project, designed the dashboard and server settings for local and remote Docker hosts, and implemented staged updates and configuration rollback.</p>
 <figure>
-  <a href="/assets/portfolio/carbon-panel.webp"><img src="/assets/portfolio/carbon-panel.webp" alt="Carbon Panel dashboard showing cluster CPU and memory, host health, and Minecraft servers grouped by status." width="1125" height="1000"></a>
+  <a class="figure-preview" href="/assets/portfolio/carbon-panel.webp" aria-label="Open full-size image. Carbon Panel dashboard showing cluster CPU and memory, host health, and Minecraft servers grouped by status.">
+    <img src="/assets/portfolio/carbon-panel.webp" alt="Carbon Panel dashboard showing cluster CPU and memory, host health, and Minecraft servers grouped by status." width="1125" height="1000">
+    <span class="figure-action" aria-hidden="true">Full-size image<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+<path d="M4 12 12 4M5 4h7v7"/>
+</svg></span>
+  </a>
   <figcaption>Public showcase capture of the cluster overview. Host capacity and server state share the same dashboard.</figcaption>
 </figure>
-  <p>Carbon Panel is an open-source control panel for Minecraft servers running on hardware you manage. It brings the work around a server into one console, from picking a loader and editing settings to updating a pack, inspecting a world and restoring a backup. Atharv maintains the project, designed the dashboard and server settings for local and remote Docker hosts, and implemented staged updates and configuration rollback.</p>
 <h2>Run servers across Docker hosts</h2>
 <p>The Go controller manages server containers and persistent data. The SvelteKit console gives operators the same interface for a local server and a server assigned to a remote Docker node. The dashboard makes host capacity visible alongside the list of servers. From a server’s page, operators can use the console, edit configuration, manage players and files, and work with backups. A hostname-aware Minecraft proxy can route players to different servers through a shared listener.</p>
 <p>Freeze and Deep Sleep handle empty servers differently. Freeze suspends the container process and keeps its memory allocated. Deep Sleep stops the container and returns the JVM’s memory to the host. A player login through the proxy wakes a sleeping server, with a cold start after Deep Sleep. Server-list pings leave it asleep. <a href="https://carbonpanel.dev/docs/guides/sleep-and-wake/">Sleep and wake guide</a> · <a href="https://carbonpanel.dev/docs/guides/proxy-routing/">Proxy routing</a></p>
 <h2>Stage a change while players are online</h2>
 <p>An operator can stage supported settings, files, mods and datapacks as one batch. They can review the pending changes and choose the next restart, an empty-server window or a specific time where the chosen items support it. The live server continues using its existing configuration until the batch applies.</p>
 <figure>
-  <a href="/assets/portfolio/carbon-panel-staged.webp"><img src="/assets/portfolio/carbon-panel-staged.webp" alt="Server Configuration showing a proposed MOTD change and the Next restart, When empty and Pick a time options." width="1440" height="1080" loading="lazy"></a>
+  <a class="figure-preview" href="/assets/portfolio/carbon-panel-staged.webp" aria-label="Open full-size image. Server Configuration showing a proposed MOTD change and the Next restart, When empty and Pick a time options.">
+    <img src="/assets/portfolio/carbon-panel-staged.webp" alt="Server Configuration showing a proposed MOTD change and the Next restart, When empty and Pick a time options." width="1440" height="1080" loading="lazy">
+    <span class="figure-action" aria-hidden="true">Full-size image<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+<path d="M4 12 12 4M5 4h7v7"/>
+</svg></span>
+  </a>
   <figcaption>Scheduling a staged configuration change. The running server keeps its current settings until the chosen window.</figcaption>
 </figure>
 
@@ -54,11 +64,21 @@
 <h2>Build packs and inspect worlds</h2>
 <p>Modpack Studio lets an operator start from an existing pack or build one, choose dependency versions and client/server sides, and export or deploy the result. The panel can also install datapacks separately for a world. World Library keeps reusable world revisions, while World View presents rendered terrain inside the panel.</p>
 <figure>
-  <a href="/assets/portfolio/carbon-panel-studio.webp"><img src="/assets/portfolio/carbon-panel-studio.webp" alt="Modpack Studio showing installed mods with version and side selectors and controls for exporting a pack." width="1440" height="795" loading="lazy"></a>
+  <a class="figure-preview" href="/assets/portfolio/carbon-panel-studio.webp" aria-label="Open full-size image. Modpack Studio showing installed mods with version and side selectors and controls for exporting a pack.">
+    <img src="/assets/portfolio/carbon-panel-studio.webp" alt="Modpack Studio showing installed mods with version and side selectors and controls for exporting a pack." width="1440" height="795" loading="lazy">
+    <span class="figure-action" aria-hidden="true">Full-size image<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+<path d="M4 12 12 4M5 4h7v7"/>
+</svg></span>
+  </a>
   <figcaption>Modpack Studio brings pack contents, version choices, and export controls together.</figcaption>
 </figure>
 <figure>
-  <a href="/assets/portfolio/carbon-panel-world.webp"><img src="/assets/portfolio/carbon-panel-world.webp" alt="World View showing a rendered Minecraft world with terrain and map controls inside Carbon Panel." width="1440" height="931" loading="lazy"></a>
+  <a class="figure-preview" href="/assets/portfolio/carbon-panel-world.webp" aria-label="Open full-size image. World View showing a rendered Minecraft world with terrain and map controls inside Carbon Panel.">
+    <img src="/assets/portfolio/carbon-panel-world.webp" alt="World View showing a rendered Minecraft world with terrain and map controls inside Carbon Panel." width="1440" height="931" loading="lazy">
+    <span class="figure-action" aria-hidden="true">Full-size image<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+<path d="M4 12 12 4M5 4h7v7"/>
+</svg></span>
+  </a>
   <figcaption>World View uses rendered terrain to make a server’s world browsable within the panel.</figcaption>
 </figure>
 
@@ -73,6 +93,9 @@
       <li><a href="/carbon-panel-2-2-1.html">Carbon Panel 2.2.1</a> <time datetime="2026-12-05">5 Dec 2026</time></li>
     </ul>
   </section>
+  <footer class="entry-footer"><a class="icon-link" href="/#projects"><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+<path d="M12.5 8h-9m4-4-4 4 4 4"/>
+</svg>All projects</a></footer>
 </article>
   </main>
 </body>

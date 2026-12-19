@@ -8,6 +8,7 @@
   const fields = [...form.querySelectorAll("input, textarea")];
   let widgetId;
   let widgetTheme;
+  let widgetSize;
   let token = "";
   let pending = false;
 
@@ -19,17 +20,19 @@
 
   const renderWidget = () => {
     const theme = getComputedStyle(document.documentElement).colorScheme;
-    if (!window.turnstile || pending || theme === widgetTheme) return;
+    const size = widget.clientWidth < 300 ? "compact" : "flexible";
+    if (!window.turnstile || pending || (theme === widgetTheme && size === widgetSize)) return;
     if (widgetId !== undefined) window.turnstile.remove(widgetId);
     widgetTheme = theme;
-    setToken("", "Complete the verification to send your message.");
+    widgetSize = size;
+    setToken("", "Complete verification to send.");
     try {
       widgetId = window.turnstile.render(widget, {
         sitekey: widget.dataset.sitekey,
         theme,
-        size: widget.clientWidth < 300 ? "compact" : "flexible",
+        size,
         "response-field": false,
-        callback: (value) => setToken(value),
+        callback: (value) => setToken(value, "Verification complete."),
         "expired-callback": () => setToken("", "Verification expired. Please complete it again."),
         "error-callback": () => setToken("", "Verification could not complete. Try again or use the LinkedIn link below."),
       });
@@ -51,6 +54,7 @@
     for (const field of fields) body.set(field.name, field.value.trim());
     body.set("cf-turnstile-response", token);
 
+    const focusFeedback = document.activeElement === button;
     pending = true;
     button.disabled = true;
     success.textContent = "Sending message…";
@@ -85,9 +89,12 @@
       pending = false;
       button.textContent = "Send message";
       for (const field of fields) field.readOnly = false;
-      setToken("", "Complete the verification to send a message.");
+      setToken("", "Complete verification to send.");
       window.turnstile.reset(widgetId);
       renderWidget();
+      if (focusFeedback && document.activeElement === document.body) {
+        (error.textContent ? error : success).focus();
+      }
     }
   });
 
@@ -110,5 +117,6 @@
     attributes: true,
     attributeFilter: ["data-theme"],
   });
+  new ResizeObserver(renderWidget).observe(widget);
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", renderWidget);
 })();

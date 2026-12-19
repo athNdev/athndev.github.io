@@ -21,8 +21,8 @@
   <meta name="twitter:description" content="A bulk downloader for Blackboard courses.">
   <meta name="twitter:image" content="https://athn.dev/assets/portfolio/social/bbresque.jpg">
   <meta name="twitter:image:alt" content="BBResque. A bulk downloader for Blackboard courses.">
-  <script src="/assets/portfolio/theme.js"></script>
-  <link rel="stylesheet" href="/assets/portfolio/style.css">
+  <script src="/assets/portfolio/theme.js?v=5ffc6df79d47"></script>
+  <link rel="stylesheet" href="/assets/portfolio/style.css?v=ab721abea9c2">
 </head>
 <body>
   <main>
@@ -38,9 +38,18 @@
   <p>Atharv wrote BBResque when the University of Newcastle was moving its learning management system from Blackboard to Canvas ahead of Semester 1, 2022. Saving a course by hand meant opening its folders, downloading individual attachments and rebuilding their hierarchy on disk. BBResque automated that work for students saving course materials they could already access.</p>
 <h2>From course folders to local files</h2>
 <p>The Windows command-line utility opened a Chrome session in which the student signed in and selected a course-materials page. Once the student indicated the page was ready, the program traversed folders and attachment pages. It wrote the files under the Downloads directory and reconstructed the course hierarchy.</p>
-<figure>
-  <a href="/assets/portfolio/bbresque-workflow.webp"><img src="/assets/portfolio/bbresque-workflow.webp" alt="BBResque workflow diagram from a selected Blackboard course page through folder traversal and attachment discovery to a local Downloads tree." width="1200" height="618" loading="lazy"></a>
-  <figcaption>Workflow illustration showing where BBResque replaced repeated navigation and manual filing.</figcaption>
+<figure aria-label="BBResque workflow diagram from a selected Blackboard course page through folder traversal and attachment discovery to a local Downloads tree.">
+  <div class="diagram">
+    <p class="diagram-title">From course page to Downloads</p>
+    <ol>
+      <li><strong>Select a course</strong><span>Sign in and choose a course-materials page.</span></li>
+      <li><strong>Find attachments</strong><span>Walk the course folders and read attachment pages.</span></li>
+      <li><strong>Save the course tree</strong><span>Save files into matching folders under Downloads.</span></li>
+    </ol>
+  </div>
+  <figcaption>Workflow illustration showing where BBResque replaced repeated navigation and manual filing. <a class="figure-action icon-link" href="/assets/portfolio/bbresque-workflow.webp">Full-size diagram<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+<path d="M4 12 12 4M5 4h7v7"/>
+</svg></a></figcaption>
 </figure>
 
 <h2>Implementation and history</h2>
@@ -48,6 +57,9 @@
 <p>The GitHub repository is archived. The MIT-licensed source and npm package remain available as a record of the migration tool. The npm package’s last published version is 1.5.5.</p>
 <p><a href="https://github.com/athNdev/BBResque">Archived source and version history</a> · <a href="https://www.npmjs.com/package/bbresque">npm package</a></p>
 
+  <footer class="entry-footer"><a class="icon-link" href="/#projects"><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+<path d="M12.5 8h-9m4-4-4 4 4 4"/>
+</svg>All projects</a></footer>
 </article>
   </main>
 </body>

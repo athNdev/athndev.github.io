@@ -21,8 +21,8 @@
   <meta name="twitter:description" content="A résumé builder with live PDF preview.">
   <meta name="twitter:image" content="https://athn.dev/assets/portfolio/social/bettaresume.jpg">
   <meta name="twitter:image:alt" content="BettaResume. A résumé builder with live PDF preview.">
-  <script src="/assets/portfolio/theme.js"></script>
-  <link rel="stylesheet" href="/assets/portfolio/style.css">
+  <script src="/assets/portfolio/theme.js?v=5ffc6df79d47"></script>
+  <link rel="stylesheet" href="/assets/portfolio/style.css?v=ab721abea9c2">
 </head>
 <body>
   <main>
@@ -39,16 +39,30 @@
 <h2>From one résumé to targeted versions</h2>
 <p>In the split-pane editor, users can edit rich text, reorder sections, change templates and adjust layout. A targeted variation can inherit sections from a base résumé and take ownership of sections that need separate wording. The content library also lets a reusable item be placed across résumés and shows when a placement has diverged from the master item. Revision history gives users snapshots to compare and recover.</p>
 <figure>
-  <a href="/assets/portfolio/bettaresume-variants.webp"><img src="/assets/portfolio/bettaresume-variants.webp" alt="BettaResume product illustration showing one master résumé with variants for backend, research and startup roles." width="1200" height="630" loading="lazy"></a>
+  <a class="figure-preview" href="/assets/portfolio/bettaresume-variants.webp" aria-label="Open full-size image. BettaResume product illustration showing one master résumé with variants for backend, research and startup roles.">
+    <img src="/assets/portfolio/bettaresume-variants.webp" alt="BettaResume product illustration showing one master résumé with variants for backend, research and startup roles." width="1200" height="630" loading="lazy">
+    <span class="figure-action" aria-hidden="true">Full-size image<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+<path d="M4 12 12 4M5 4h7v7"/>
+</svg></span>
+  </a>
   <figcaption>BettaResume’s public product illustration shows how one master résumé branches into role-specific versions.</figcaption>
 </figure>
 
 <p>The project’s public showcase documentation describes a fictional example with a compact one-pager and a longer academic CV. The pair exercises linked and customised sections, reusable content, named revisions, layout settings and PDF output. <a href="https://github.com/athNdev/bettaresume/blob/main/docs/SHOWCASE.md">Showcase documentation</a></p>
 <h2>Editor, preview and storage</h2>
 <p>The Next.js and React frontend is exported as a static site. Tiptap powers rich-text editing, while TypeScript and shared Zod schemas define data used by both the editor and its tRPC API. Cloudflare Workers run that API and Drizzle maps the persisted data to D1, a managed SQLite database. Clerk handles sign-in.</p>
-<figure>
-  <a href="/assets/portfolio/bettaresume-architecture.webp"><img src="/assets/portfolio/bettaresume-architecture.webp" alt="BettaResume architecture diagram showing the React and Tiptap editor feeding live PDF preview and sending queued changes to a tRPC Worker backed by D1." width="1200" height="618" loading="lazy"></a>
-  <figcaption>Architecture illustration. Editing and preview happen in the browser while persistent changes are synced through the Worker API.</figcaption>
+<figure aria-label="BettaResume architecture diagram showing the React and Tiptap editor feeding live PDF preview and sending queued changes to a tRPC Worker backed by D1.">
+  <div class="diagram">
+    <p class="diagram-title">BettaResume data flow</p>
+    <ol>
+      <li><strong>Browser editor</strong><span>React and Tiptap edit the document and preview the PDF.</span></li>
+      <li><strong>Sync queue and API</strong><span>Local changes go to the tRPC Worker when connected.</span></li>
+      <li><strong>Persistent storage</strong><span>Drizzle stores résumés, sections and versions in D1.</span></li>
+    </ol>
+  </div>
+  <figcaption>Architecture illustration. Editing and preview happen in the browser while persistent changes are synced through the Worker API. <a class="figure-action icon-link" href="/assets/portfolio/bettaresume-architecture.webp">Full-size diagram<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+<path d="M4 12 12 4M5 4h7v7"/>
+</svg></a></figcaption>
 </figure>
 
 <p>An edit updates browser state immediately so preview and interaction stay responsive. The sync queue sends pending changes to the API when the connection is available. The project documents PDF and DOCX export, with PDF preview keeping formatting feedback close to the editing controls.</p>
@@ -56,6 +70,9 @@
 <p>The hosted editor and the MIT-licensed repository are available publicly. The repository documents its frontend, API, database and self-hosting setup.</p>
 <p><a href="https://bettaresume.com/">Open BettaResume</a> · <a href="https://github.com/athNdev/bettaresume">Source and technical documentation</a></p>
 
+  <footer class="entry-footer"><a class="icon-link" href="/#projects"><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+<path d="M12.5 8h-9m4-4-4 4 4 4"/>
+</svg>All projects</a></footer>
 </article>
   </main>
 </body>
