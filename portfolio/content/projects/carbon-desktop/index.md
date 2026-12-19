@@ -27,7 +27,7 @@ The launcher then fetches version files from Mojang and prepares a matching Ecli
 
 ## GPUI and the Rust crates
 
-The GPUI application handles the desktop interface. The Rust workspace keeps profiles, Java runtime preparation, vanilla game files and pack import in separate crates. The setup crate coordinates preparation without putting download and installation logic into the GPUI views. The earlier Svelte/Tauri shell remains in the repository as a design reference. Current GPUI builds have native file pickers, keyboard navigation and system, light and dark appearance settings.
+The GPUI application handles the desktop interface. The Rust workspace keeps profiles, Java runtime preparation, vanilla game files and pack import in separate crates. The setup crate coordinates preparation without putting download and installation logic into the GPUI views. The earlier Svelte/Tauri shell remains in the repository as a design reference. Current GPUI builds have native file pickers, keyboard navigation and system, light and dark appearance settings. I cover the pinned Panel foundations and the native adaptation in the [Carbon Mine Design System case study](/carbon-mine-design-system.html#a-native-interpretation-in-desktop).
 
 ## Build and fixture checks
 
