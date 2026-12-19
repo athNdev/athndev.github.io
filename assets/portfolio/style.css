@@ -75,6 +75,15 @@ h2 { font: italic 23px Georgia, serif; letter-spacing: -.035em; }
 }
 .project-index li + li { margin-top: 0; border-top: 1px solid var(--rule); }
 .project-index .row { box-sizing: border-box; min-height: 58px; padding: 10px 0; }
+.project-directory-link { min-height: 44px; margin-top: 6px; font-size: 15px; }
+.project-directory { max-width: 630px; margin: 56px auto; }
+.project-directory > p:first-of-type { margin-top: 12px; }
+.project-directory section { border-top: 1px solid var(--rule); margin-top: 32px; padding-top: 18px; }
+.project-directory h2 { margin: 0 0 12px; }
+.resume-detail h2 { border-top: 1px solid var(--rule); padding-top: 20px; }
+.resume-detail h3 + p { font: 15px/1.5 Arial, sans-serif; color: var(--muted); margin: 8px 0 14px; }
+.resume-detail h3 + p + p { margin-top: 0; }
+.resume-detail ul { padding-inline-start: 22px; }
 .project-index .row > .arrow { margin-left: auto; }
 .project-index strong { font: 23px/1.15 Georgia, serif; letter-spacing: -.035em; }
 .project-index-copy { min-width: 0; }
@@ -159,7 +168,7 @@ pre { padding: 12px; border: 1px solid var(--rule); white-space: pre-wrap; overf
   .update p { max-width: none; }
   .post time { margin-bottom: 8px; }
   .post .arrow { display: none; }
-  article { margin-top: 44px; }
+  article, .project-directory { margin-top: 44px; }
   article p, article li { font-size: 19px; }
 }
 

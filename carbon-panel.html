@@ -25,14 +25,16 @@
   <meta name="twitter:image:alt" content="Carbon Panel. Self-hosted Minecraft server management. Carbon Panel dashboard showing cluster CPU and memory, host health, and Minecraft servers grouped by status.">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://athn.dev/#website", "@type": "WebSite", "description": "Software engineer in Newcastle, Australia.", "inLanguage": "en-AU", "name": "Atharv Naphade", "publisher": {"@id": "https://athn.dev/#person"}, "url": "https://athn.dev/"}, {"@id": "https://athn.dev/#person", "@type": "Person", "name": "Atharv Naphade", "sameAs": ["https://github.com/athNdev", "https://www.linkedin.com/in/atharvnaphade/"], "url": "https://athn.dev/"}, {"@id": "https://athn.dev/carbon-panel.html#page", "@type": "WebPage", "description": "Self-hosted Minecraft server management.", "inLanguage": "en-AU", "isPartOf": {"@id": "https://athn.dev/#website"}, "mainEntity": {"@id": "https://athn.dev/carbon-panel.html#software"}, "name": "Carbon Panel", "url": "https://athn.dev/carbon-panel.html"}, {"@id": "https://athn.dev/carbon-panel.html#software", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/carbon-mine/carbonpanel", "description": "Self-hosted Minecraft server management.", "image": "https://athn.dev/assets/portfolio/carbon-panel.webp", "mainEntityOfPage": {"@id": "https://athn.dev/carbon-panel.html#page"}, "name": "Carbon Panel", "programmingLanguage": "Go", "url": "https://athn.dev/carbon-panel.html"}]}</script>
   <script src="/assets/portfolio/theme.js?v=5ffc6df79d47"></script>
-  <link rel="stylesheet" href="/assets/portfolio/style.css?v=a6ff206417dc">
+  <link rel="stylesheet" href="/assets/portfolio/style.css?v=7fd26a83018c">
 </head>
 <body>
   <main class="project-page">
     <div class="toolbar">
-<div class="toolbar-links"><a class="icon-link" href="/"><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+      <div class="toolbar-links">
+<a class="icon-link" href="/"><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
 <path d="M12.5 8h-9m4-4-4 4 4 4"/>
-</svg>Atharv Naphade</a><a href="/contact.html">Contact</a></div>      <button type="button" id="theme-toggle" aria-pressed="false" hidden>Dark mode</button>
+</svg>Atharv Naphade</a><a href="/contact.html">Contact</a>      </div>
+      <button type="button" id="theme-toggle" aria-pressed="false" hidden>Dark mode</button>
     </div>
 <article class="project-detail">
   <header>
@@ -63,7 +65,7 @@
   <figcaption>Scheduling a staged configuration change. The running server keeps its current settings until the chosen window.</figcaption>
 </figure>
 
-<p>The controller keeps staged files on the server’s node and checks for conflicting live edits before applying them. A running server saves its world and restarts once. A stopped or deep-sleeping server can receive the batch without booting. If application fails, the panel restores the previous files and configuration and keeps the batch open for review. <a href="https://carbonpanel.dev/docs/guides/staged-updates/">Staged updates guide</a></p>
+<p>The controller keeps staged files on the server’s node and checks for conflicting live edits before applying them. A running server saves its world and restarts once. A stopped or deep-sleeping server can receive the batch without booting. If the change fails to apply, including when a container fails to start, the panel restores the previous files and configuration and keeps the batch open for review. <a href="https://carbonpanel.dev/docs/guides/staged-updates/">Staged updates guide</a></p>
 <h2>Build packs and inspect worlds</h2>
 <p>Modpack Studio lets an operator start from an existing pack or build one, choose dependency versions and client/server sides, and export or deploy the result. The panel can also install datapacks separately for a world. World Library keeps reusable world revisions, while World View presents rendered terrain inside the panel.</p>
 <figure class="project-figure">
@@ -86,7 +88,7 @@
 </figure>
 
 <h2>Releases and source</h2>
-<p>Carbon Panel builds on DiscoPanel. Carbon Panel’s own code is MPL-2.0 and inherited DiscoPanel material keeps its MIT license. Stable 2.2.1 corrected the Docker Overrides memory field. The Carbon Mine repository is the current home for source, releases and installation documentation.</p>
+<p>Carbon Panel builds on DiscoPanel. Carbon Panel’s own code is MPL-2.0 and inherited DiscoPanel material keeps its MIT license. Stable 2.2.1 corrected the Docker Overrides memory field. The Carbon Mine repository is the current home for source, releases and installation documentation. Atharv built a staged CI/CD pipeline that validates builds and verifies artifacts before publishing Docker images and cross-platform binaries.</p>
 <p><a href="https://carbonpanel.dev/">Project site</a> · <a href="https://carbonpanel.dev/docs/">Installation and operator guides</a> · <a href="https://github.com/carbon-mine/carbonpanel">Source and releases</a></p>
 
   <section class="related" aria-labelledby="related">
@@ -96,7 +98,7 @@
       <li><a href="/carbon-panel-2-2-1.html">Carbon Panel 2.2.1</a> <time datetime="2026-12-05">5 Dec 2026</time></li>
     </ul>
   </section>
-  <footer class="entry-footer"><a class="icon-link" href="/#projects"><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+  <footer class="entry-footer"><a class="icon-link" href="/projects.html"><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
 <path d="M12.5 8h-9m4-4-4 4 4 4"/>
 </svg>All projects</a></footer>
 </article>

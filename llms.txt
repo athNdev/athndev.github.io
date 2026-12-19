@@ -2,11 +2,13 @@
 
 > Software engineer in Newcastle, Australia.
 
-Portfolio with software project write-ups, release notes and writing.
+Portfolio with software and research projects, professional experience, release notes and writing.
 
 ## Site
 
 - [Portfolio homepage](https://athn.dev/)
+- [Full project index](https://athn.dev/projects.html)
+- [Résumé and experience](https://athn.dev/resume.html)
 - [XML sitemap](https://athn.dev/sitemap.xml)
 - [Atom feed](https://athn.dev/feed.xml)
 
@@ -16,6 +18,8 @@ Portfolio with software project write-ups, release notes and writing.
 - [Carbon Desktop](https://athn.dev/carbon-desktop.html): A native Minecraft Java launcher in development.
 - [BettaResume](https://athn.dev/bettaresume.html): A résumé builder with live PDF preview.
 - [BBResque](https://athn.dev/bbresque.html): A bulk downloader for Blackboard courses.
+- [API Semantic Extensions for OpenAPI](https://athn.dev/api-semantic-extensions.html): Honours research on expressing and evaluating business rules, permissions and timing constraints in OpenAPI.
+- [Privacy-Preserving AI Coding Assistant](https://athn.dev/privacy-preserving-ai-coding-assistant.html): A research prototype that keeps raw source files and identifier mappings local when using cloud models.
 
 ## Writing
 
