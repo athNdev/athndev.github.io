@@ -65,7 +65,6 @@ h2 { font: italic 23px Georgia, serif; letter-spacing: -.035em; }
 .entries { list-style: none; margin: 0; padding: 0; }
 .entries li + li { margin-top: 24px; }
 .entries strong { display: block; color: var(--ink); font-size: 18px; letter-spacing: -.025em; font-weight: 600; }
-.project-icon { width: 23px; flex: none; stroke: currentColor; stroke-width: 1.45; fill: none; stroke-linejoin: round; stroke-linecap: round; }
 .stack, time { color: var(--muted); font: 13px/1.4 Consolas, monospace; }
 .projects-section { grid-template-columns: minmax(0, 1fr); gap: 22px; }
 .project-display { display: grid; align-items: start; gap: 28px; }
@@ -73,6 +72,8 @@ h2 { font: italic 23px Georgia, serif; letter-spacing: -.035em; }
   grid-template-columns: minmax(0, .92fr) minmax(0, 1.2fr);
   column-gap: clamp(24px, 4.8vw, 64px);
 }
+.project-index { list-style: disc; padding-inline-start: 22px; }
+.project-index li::marker { color: var(--blue); font-size: .8em; }
 .project-index li + li { margin-top: 0; border-top: 1px solid var(--rule); }
 .project-index .row { box-sizing: border-box; min-height: 58px; padding: 10px 0; }
 .project-directory-link { min-height: 44px; margin-top: 6px; font-size: 15px; }
