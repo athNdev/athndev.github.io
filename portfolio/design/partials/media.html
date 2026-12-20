@@ -8,10 +8,10 @@
 {%- endmacro %}
 
 {% macro figure(image, alt, caption, width, height, lazy=false, wide=false) %}
-{% set sizes = '(max-width: 740px) min(calc(88vw - 20px), ' ~ width ~ 'px), ' ~ ([width, 604] | min) ~ 'px' %}
-{% if wide and height * 4 <= width * 3 %}
-  {% set sizes = '(max-width: 980px) calc(88vw - 20px), 834px' %}
-{% endif %}
+{% set wide_figure = wide and height * 4 <= width * 3 %}
+{% set column = 860 if wide_figure else 630 %}
+{% set slot = 'calc(min(88vw, ' ~ column ~ 'px) - clamp(10px, 2.2vw, 24px) - 2px)' %}
+{% set sizes = 'min(' ~ slot ~ ', ' ~ width ~ 'px)' if height * 4 > width * 3 else slot %}
 <figure class="project-figure{% if height * 4 > width * 3 %} project-figure--tall{% endif %}">
   <a class="figure-preview" href="{{ image | asset }}" aria-label="Open full-size image. {{ alt }}">
     {{ image_mat(image, alt, width, height, sizes, lazy=lazy, native_width=height * 4 > width * 3) }}

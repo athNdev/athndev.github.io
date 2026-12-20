@@ -26,7 +26,7 @@
     {% if featured_project %}
     <figure class="project-plate">
       {{ image_mat(featured_project.image, featured_project.alt, featured_project.width, featured_project.height,
-          '(max-width: 700px) calc(88vw - 20px), (orientation: landscape) and (max-height: 500px) 39vw, (max-width: 1170px) 46vw, 535px',
+          '(max-width: 700px) calc(88vw - clamp(10px, 2.2vw, 24px) - 2px), (orientation: landscape) and (max-height: 500px) calc((min(88vw, 1032px) - 20px) / 2.35 - clamp(10px, 2.2vw, 24px) - 2px), calc((min(88vw, 1032px) - clamp(24px, 4.8vw, 64px)) / 1.76667 - clamp(10px, 2.2vw, 24px) - 2px)',
           priority=true) }}
       <figcaption><strong>{{ featured_project.title }}</strong> <span>{{ featured_project.caption }}</span></figcaption>
     </figure>

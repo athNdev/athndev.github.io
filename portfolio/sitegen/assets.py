@@ -157,21 +157,30 @@ def social_card(entry, output):
 
 def responsive_images(target):
     """Export viewport-sized copies when they materially reduce image transfer."""
+    # Cached pages may still request these candidates. New pages use the smaller masters.
+    legacy_widths = {
+        "carbon-design-desktop-library.webp": (320, 480, 720),
+        "carbon-desktop-instance-setup.webp": (320,),
+    }
     sources = {}
     for source in sorted(target.glob("*.webp")):
         original_bytes = source.stat().st_size
-        if original_bytes < 24_000:
+        legacy = legacy_widths.get(source.name, ())
+        if not legacy and original_bytes < 24_000:
             continue
         with Image.open(source) as image:
             candidates = []
-            for width in (320, 480, 720, 960):
+            for width in legacy or (320, 480, 600, 720, 960, 1080):
                 if width >= image.width:
                     break
                 height = round(width * image.height / image.width)
                 scaled = image.resize((width, height), Image.Resampling.LANCZOS)
                 buffer = BytesIO()
-                scaled.save(buffer, format="WEBP", quality=90, method=4, icc_profile=image.info.get("icc_profile", b""))
-                if buffer.tell() > original_bytes * 0.88:
+                method = 6 if width in (600, 1080) else 4
+                scaled.save(buffer, format="WEBP", quality=90, method=method, icc_profile=image.info.get("icc_profile", b""))
+                # The largest preview can still spare a full-resolution request on high-DPI displays.
+                max_fraction = 0.95 if width == 1080 else 0.88
+                if not legacy and buffer.tell() > original_bytes * max_fraction:
                     continue
                 filename = f"{source.stem}-{width}.webp"
                 destination = target / filename
@@ -179,7 +188,7 @@ def responsive_images(target):
                     raise ValueError(f"Responsive variant collides with public asset {filename}")
                 destination.write_bytes(buffer.getvalue())
                 candidates.append(f"{ASSETS}{filename} {width}w")
-            if candidates:
+            if candidates and not legacy:
                 candidates.append(f"{ASSETS}{source.name} {image.width}w")
                 sources[source.name] = ", ".join(candidates)
     return sources
