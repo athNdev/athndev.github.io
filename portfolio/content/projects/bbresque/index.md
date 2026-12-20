@@ -15,18 +15,18 @@ steps = [
 ]
 +++
 
-The University of Newcastle moved from Blackboard to Canvas ahead of Semester 1, 2022. Saving a course by hand meant opening its folders, downloading individual attachments and rebuilding their hierarchy on disk. I wrote BBResque so students could save the course materials they already had access to in one go.
+BBResque saved a selected Blackboard course’s available materials in one run, preserving its folder structure. Naphade built the tool around the University of Newcastle’s move to Canvas before Semester 1, 2022.
 
 ## Downloading a course
 
-The Windows command-line utility opened a Chrome session in which the student signed in and selected a course-materials page. When the student confirmed the page was ready, BBResque followed the course folders and attachment pages and saved the files under Downloads in matching folders.
+The Windows CLI opened Chrome for the student to sign in and select a course-materials page. On confirmation, BBResque copied the reachable attachments into matching folders under Downloads.
 
 ![BBResque workflow diagram from a selected Blackboard course page through folder traversal and attachment discovery to a local Downloads tree.](/assets/portfolio/bbresque-workflow.webp "The student selects the course, then the tool follows its folders. Week 1 is a fictional folder name.")
 
 ## Browser automation and releases
 
-Puppeteer handled navigation inside the student’s signed-in Chrome session. Cheerio parsed the course pages to find folder and attachment links. Folder discovery could recurse into another level of the course tree, and separate browser tabs could handle those discoveries concurrently. The download code streamed file bodies to disk, created folders as needed and reported each file in the terminal. The scope was the selected course-materials page and the folder tree reachable from it. [Folder crawler](https://github.com/athNdev/BBResque/blob/main/folder_pages_crawler.js) · [Download writer](https://github.com/athNdev/BBResque/blob/main/downloadFile.js)
+Puppeteer navigated the signed-in Chrome session. Cheerio parsed pages for folder and attachment links. Discovery recursed through nested folders and could run across multiple tabs. The download writer streamed each file to disk, created folders as needed and reported progress in the terminal. [Folder crawler](https://github.com/athNdev/BBResque/blob/main/folder_pages_crawler.js) · [Download writer](https://github.com/athNdev/BBResque/blob/main/downloadFile.js)
 
-I packaged the tool as an npm command for Windows. Later releases improved folder organisation and fixed failures from special characters and incorrectly encoded paths. The GitHub repository is archived. The MIT-licensed source and package remain available, with 1.5.5 as the last npm release. [Package manifest](https://github.com/athNdev/BBResque/blob/main/package.json)
+Naphade packaged BBResque as a Windows npm command. Releases improved folder organisation and fixed special-character and path-encoding failures. The GitHub repository is archived. The MIT-licensed source and final npm release, 1.5.5, remain available. [Package manifest](https://github.com/athNdev/BBResque/blob/main/package.json)
 
 [Archived source and version history](https://github.com/athNdev/BBResque) · [npm package](https://www.npmjs.com/package/bbresque)
