@@ -29,7 +29,7 @@ The gateway checked credentials and recorded activity in an audit log. Cloud req
 
 ## Offline checks and fixture comparisons
 
-The prototype’s automated tests can exercise the round trip from context preparation to a proposed change offline. The harness runs the same coding fixtures with a local model, the pseudonymised workflow and a direct-cloud baseline. It records whether the proposed fix passes the fixture checks and keeps blocked requests separate from baseline errors.
+The prototype’s automated tests can exercise the round trip from context preparation to a proposed change offline. The evaluation runs the same coding tasks with a local model, the pseudonymised workflow and a direct request to the cloud model for comparison. It checks whether each proposed fix passes and records blocked requests separately from errors in the direct-cloud comparison.
 
 The evaluation covered controlled fixtures and approval paths. Production effectiveness and general privacy guarantees remain unverified.
 

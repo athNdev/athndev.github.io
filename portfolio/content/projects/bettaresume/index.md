@@ -35,7 +35,7 @@ Typst runs through WebAssembly in the browser. The editor compiles the current d
 
 ## Test the editor and ship the schema
 
-CI builds shared types, checks and tests the frontend and API, and checks for Drizzle migration drift. The responsive workflow seeds local D1 and runs the Worker and Next.js development servers. Browser tests exercise that stack at seven sizes, from 360 × 640 to 1440 × 900. [CI workflow](https://github.com/athNdev/bettaresume/blob/main/.github/workflows/ci.yml) · [Responsive workflow](https://github.com/athNdev/bettaresume/blob/main/.github/workflows/responsive.yml)
+Automated checks build the shared types, test the frontend and API, and check that the Drizzle migrations match the database schema. Browser tests start the API and frontend with sample data in a local D1 database and run at seven viewport sizes, from 360 × 640 to 1440 × 900. [CI workflow](https://github.com/athNdev/bettaresume/blob/main/.github/workflows/ci.yml) · [Responsive workflow](https://github.com/athNdev/bettaresume/blob/main/.github/workflows/responsive.yml)
 
 The deploy workflow sends the static frontend to GitHub Pages. Its Worker job applies D1 migrations before deploying the API, so the Worker starts against the schema it expects. The MIT-licensed repository documents the frontend, API, database and self-hosting setup. [Deploy workflow](https://github.com/athNdev/bettaresume/blob/main/.github/workflows/cd.yml)
 

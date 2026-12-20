@@ -34,7 +34,7 @@ The prototype defines six extension families: shared context, operation rules, i
 
 ## From fixture tests to the record assessment
 
-The automated driver generated synthetic banking observations with independently specified expected outcomes for conforming, violating, boundary and incomplete inputs. It compared findings by declaration and evidence identity and checked summary counts and unknown outcomes. A separate smoke run exercised integration across rules.
+The automated driver generated synthetic banking observations with independently specified expected outcomes for conforming, violating, boundary and incomplete inputs. It matched each finding to its rule and the evidence used to evaluate it, then checked summary counts and unknown outcomes. A separate run checked that the rules worked together.
 
 The offline assessment applied two assertions to 1.64 million anonymised transaction records, comparing execution time with posting time and with value time. Separate aggregate comparisons reproduced the counts and measured overlap between the assertions. The assessment was limited to offline rule evaluation. Throughput and Consumer Data Right conformance remain unverified.
 

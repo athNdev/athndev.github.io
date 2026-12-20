@@ -7,6 +7,6 @@ alt = "Carbon Panel dashboard with host resource totals and Minecraft servers li
 caption = "Carbon Panel’s cluster dashboard."
 +++
 
-Version 2.2.1 corrected the MiB and GiB display in Docker Overrides and included a preview Debian 13 amd64 Proxmox controller template. Native import and boot qualification were pending at release.
+Version 2.2.1 corrected the MiB and GiB display in Docker Overrides and included a preview Debian 13 amd64 Proxmox controller template. Import and startup still needed testing on Proxmox at release.
 
 [Release notes and downloads](https://github.com/carbon-mine/carbonpanel/releases/tag/carbonpanel-v2.2.1)

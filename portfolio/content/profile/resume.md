@@ -15,7 +15,7 @@ Sole developer of a deployed energy-modelling application. Implemented the simul
 
 Built over 900 API and end-to-end tests. CI selects checks based on the changes in merge requests and releases, including agent-assisted work.
 
-Built a local context database that indexes documentation, Git history and Jira work items with embeddings. CI refreshes the index. Wrote a hands-on onboarding course and product guides, with CI checks and agent instructions to keep them current.
+Built a local context database that uses embeddings to search project documentation, Git history and tracked work items. CI refreshes the index. Wrote a hands-on onboarding course and product guides, with CI checks and agent instructions to keep them current.
 
 ### Software Developer, Legacy Game Modernisation
 

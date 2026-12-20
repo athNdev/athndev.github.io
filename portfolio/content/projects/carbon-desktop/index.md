@@ -27,18 +27,18 @@ The launcher then fetches version files from Mojang and prepares a matching Ecli
 
 ## GPUI and the Rust crates
 
-The Rust workspace separates profiles, Java runtime preparation, vanilla game files and pack import. A setup crate coordinates downloads and installation. GPUI handles the native interface, including file pickers, keyboard navigation and system, light and dark appearance. The earlier Svelte/Tauri shell remains a design reference. The pinned Panel foundations and native adaptation are documented in the [Carbon Mine Design System case study](/carbon-mine-design-system.html#a-native-interpretation-in-desktop).
+The Rust workspace separates profiles, Java runtime preparation, vanilla game files and pack import. A setup crate coordinates downloads and installation. GPUI, a Rust UI framework, handles the native interface, file pickers, keyboard navigation and themes. The [Carbon Mine Design System case study](/carbon-mine-design-system.html#a-native-interpretation-in-desktop) shows how Desktop adapted Panel’s visual styles.
 
 ## Build and fixture checks
 
-Hosted CI builds the GPUI launcher and tests the locked Rust workspace on six targets: x64 and ARM64 on Windows and Linux, and Intel and Apple Silicon on macOS. It checks the regression matrix, formatting and Clippy. Windows x64 checks startup and UI Automation. Linux x64 checks AT-SPI under a virtual display.
+Automated builds test the Rust workspace with fixed dependency versions on six targets: x64 and ARM64 on Windows and Linux, and Intel and Apple Silicon on macOS. Checks include regression tests, Rust formatting and linting. On Windows x64 they verify startup and inspect the accessibility tree. On Linux x64 they inspect the accessibility tree under a virtual display.
 
-The [December 19 CI run](https://github.com/carbon-mine/carbon-desktop/actions/runs/50486749673) passed on all six targets. The acceptance matrix tracks physical-host journeys separately, including game file preparation and offline verification. [Desktop CI workflow](https://github.com/carbon-mine/carbon-desktop/blob/main/.github/workflows/desktop-ci.yml)
+The [December 2026 build](https://github.com/carbon-mine/carbon-desktop/actions/runs/50486749673) passed on all six targets. The project tracks hands-on checks separately, including preparing game files and verifying them offline. [Desktop CI workflow](https://github.com/carbon-mine/carbon-desktop/blob/main/.github/workflows/desktop-ci.yml)
 
 ## Development preview
 
-The development build supports managed runtime and vanilla file preparation on Windows x64 and Linux x64. The acceptance matrix tracks physical-host runs separately from fixtures and CI. It records no physical Windows or native Linux pass for the tested build. macOS and ARM64 runtime support remains in development.
+The development build supports managed runtime and vanilla file preparation on Windows x64 and Linux x64. For the tested build, the public test record has no completed pass on a physical Windows machine or a native Linux installation. macOS and ARM64 runtime support remains in development.
 
 Play opens the setup and account checks. The goal of runtime isolation is to limit what the game process and its mods can access on the player’s host. That work is still in development, along with protected game launch, authenticated multiplayer and complete mod-loader installation.
 
-[Source and project status](https://github.com/carbon-mine/carbon-desktop) · [Documentation](https://carbon-mine.github.io/carbon-desktop/docs/) · [Acceptance matrix](https://github.com/carbon-mine/carbon-desktop/blob/main/docs/acceptance-matrix.md)
+[Source and project status](https://github.com/carbon-mine/carbon-desktop) · [Documentation](https://carbon-mine.github.io/carbon-desktop/docs/) · [Test coverage by platform](https://github.com/carbon-mine/carbon-desktop/blob/main/docs/acceptance-matrix.md)
