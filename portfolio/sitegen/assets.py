@@ -91,7 +91,38 @@ def save_diagram(filename, diagram, output):
     canvas.save(destination, quality=94, method=6)
 
 
+def home_card(entry):
+    """Give the site card a larger type hierarchy for small previews."""
+    card = Image.new("RGB", (1200, 630), "#fbf8f1")
+    draw = ImageDraw.Draw(card)
+    title_font = ImageFont.truetype(DISPLAY_FONT, 104)
+    description_font = ImageFont.truetype(DISPLAY_FONT, 40)
+    domain_font = ImageFont.truetype(DISPLAY_FONT, 34)
+    heading = wrap(draw, entry["title"], title_font, 1008)
+    description = wrap(draw, entry["description"], description_font, 1008)
+    position = (96, 144)
+    title_bottom = draw.multiline_textbbox(position, heading, font=title_font)[3]
+    description_position = (99, title_bottom + 24)
+    if draw.multiline_textbbox(description_position, description, font=description_font)[3] > 430:
+        raise ValueError("Homepage share card text exceeds its text area")
+    draw.multiline_text(position, heading, font=title_font, fill="#212423")
+    draw.multiline_text(description_position, description, font=description_font, fill="#484d49")
+    draw.line((98, 459, 1102, 459), fill="#d9d4c9", width=3)
+    draw.text((99, 484), "athn.dev", font=domain_font, fill="#2454a6")
+    return card
+
+
 def social_card(entry, output):
+    if entry["path"] == "/":
+        card = home_card(entry)
+        destination = output / ASSETS.strip("/") / "social" / "home.jpg"
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        card.save(destination, quality=88, optimize=True)
+        revision = sha256(destination.read_bytes()).hexdigest()[:12]
+        entry["social"] = f"{ASSETS}social/home.jpg?v={revision}"
+        entry["social_alt"] = f"{entry['title']}. {entry['description']}"
+        return
+
     card = Image.new("RGB", (1200, 630), "#fcfbf7")
     draw = ImageDraw.Draw(card)
     draw.line((70, 64, 1130, 64), fill="#d8dad4", width=2)
