@@ -15,7 +15,7 @@ steps = [
 ]
 +++
 
-BBResque saved a selected Blackboard course’s available materials in one run, preserving its folder structure. Naphade built the tool around the University of Newcastle’s move to Canvas before Semester 1, 2022.
+I built BBResque when the University of Newcastle moved from Blackboard to Canvas before Semester 1, 2022. It saved the available materials from a selected Blackboard course in one run and preserved its folder structure.
 
 ## Downloading a course
 
@@ -27,6 +27,6 @@ The Windows CLI opened Chrome for the student to sign in and select a course-mat
 
 Puppeteer navigated the signed-in Chrome session. Cheerio parsed pages for folder and attachment links. Discovery recursed through nested folders and could run across multiple tabs. The download writer streamed each file to disk, created folders as needed and reported progress in the terminal. [Folder crawler](https://github.com/athNdev/BBResque/blob/main/folder_pages_crawler.js) · [Download writer](https://github.com/athNdev/BBResque/blob/main/downloadFile.js)
 
-Naphade packaged BBResque as a Windows npm command. Releases improved folder organisation and fixed special-character and path-encoding failures. The GitHub repository is archived. The MIT-licensed source and final npm release, 1.5.5, remain available. [Package manifest](https://github.com/athNdev/BBResque/blob/main/package.json)
+I packaged the tool as an npm command for Windows. Releases improved folder organisation and fixed special-character and path-encoding failures. The GitHub repository is archived. The MIT-licensed source and final npm release, 1.5.5, remain available. [Package manifest](https://github.com/athNdev/BBResque/blob/main/package.json)
 
 [Archived source and version history](https://github.com/athNdev/BBResque) · [npm package](https://www.npmjs.com/package/bbresque)

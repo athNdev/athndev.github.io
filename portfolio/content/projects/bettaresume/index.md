@@ -15,7 +15,7 @@ steps = [
 ]
 +++
 
-BettaResume keeps a base résumé and versions tailored to different roles. The browser renders a live preview for layout checks before export. Naphade built and deployed the editor.
+I built and deployed BettaResume to keep a base résumé and tailor versions for different roles. The browser renders a live preview for layout checks before export.
 
 ## Reusing sections across résumés
 

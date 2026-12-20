@@ -19,7 +19,7 @@ caption = "Fictional timestamps illustrate a timing rule defined by the project.
 
 +++
 
-A prototype compiler and evaluator tested business rules, lifecycle permissions and timing constraints declared in OpenAPI. Naphade developed the extensions for a 2026 University of Newcastle honours project and applied them to a working copy of Australia’s Consumer Data Right banking API description.
+For my 2026 honours project at the University of Newcastle, I developed OpenAPI extensions for business rules, lifecycle permissions and timing constraints. I applied them to a working copy of Australia’s Consumer Data Right banking API description and tested them with a prototype compiler and evaluator.
 
 ## Rules that depend on earlier events
 
