@@ -15,7 +15,7 @@ steps = [
 ]
 +++
 
-I built and deployed BettaResume to keep a base résumé and adapt it for different applications. The editor shows the PDF as you work, so you can check the layout before exporting.
+BettaResume keeps a base résumé and versions tailored to different roles. The browser renders a live preview for layout checks before export. Naphade built and deployed the editor.
 
 ## Reusing sections across résumés
 
@@ -23,7 +23,7 @@ In the split-pane editor, users can edit rich text, reorder sections, change tem
 
 ![BettaResume product illustration showing one master résumé with variants for backend, research and startup roles.](/assets/portfolio/bettaresume-variants.webp "Product illustration for the public BettaResume site.")
 
-The showcase uses two fictional documents. A one-page résumé uses the compact template, and an academic CV built from it uses a two-page target. Both reuse the Projects item from the content library. The longer CV customises its copy, so the editor marks it as different from the original. The showcase also includes named revisions to compare and restore, and a PDF export to check how those choices appear on the page. [Showcase documentation](https://github.com/athNdev/bettaresume/blob/main/docs/SHOWCASE.md)
+The showcase pairs a fictional one-page résumé with a two-page academic CV. Both reuse a Projects item. The CV customises its copy, which the editor marks as different from the original. The showcase also demonstrates comparing and restoring named revisions and exporting the result as a PDF. [Showcase documentation](https://github.com/athNdev/bettaresume/blob/main/docs/SHOWCASE.md)
 
 ## Editor, preview and storage
 
@@ -33,11 +33,9 @@ Typst runs through WebAssembly in the browser. The editor compiles the current d
 
 ![BettaResume architecture diagram showing the React and Tiptap editor feeding live PDF preview and sending queued changes to a tRPC Worker backed by D1.](/assets/portfolio/bettaresume-architecture.webp "The browser can update the preview before the Worker receives the queued edit.")
 
-The queue sends pending edits when a connection is available. The project documents PDF and DOCX exports.
-
 ## Test the editor and ship the schema
 
-CI builds the shared types, checks the frontend and API, runs their tests and checks for Drizzle migration drift. The responsive workflow seeds local D1, starts the Worker and Next.js development servers and runs browser checks at seven viewport sizes, from 360 × 640 to 1440 × 900. That stack lets the browser exercise the editor against a real local API and database fixture. [CI workflow](https://github.com/athNdev/bettaresume/blob/main/.github/workflows/ci.yml) · [Responsive workflow](https://github.com/athNdev/bettaresume/blob/main/.github/workflows/responsive.yml)
+CI builds shared types, checks and tests the frontend and API, and checks for Drizzle migration drift. The responsive workflow seeds local D1 and runs the Worker and Next.js development servers. Browser tests exercise that stack at seven sizes, from 360 × 640 to 1440 × 900. [CI workflow](https://github.com/athNdev/bettaresume/blob/main/.github/workflows/ci.yml) · [Responsive workflow](https://github.com/athNdev/bettaresume/blob/main/.github/workflows/responsive.yml)
 
 The deploy workflow sends the static frontend to GitHub Pages. Its Worker job applies D1 migrations before deploying the API, so the Worker starts against the schema it expects. The MIT-licensed repository documents the frontend, API, database and self-hosting setup. [Deploy workflow](https://github.com/athNdev/bettaresume/blob/main/.github/workflows/cd.yml)
 

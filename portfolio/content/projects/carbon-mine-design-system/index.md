@@ -6,11 +6,11 @@ category = "Design"
 order = 3
 image = "carbon-design-buttons-light.webp"
 alt = "Light preview from the Carbon Panel design reference, showing primary, secondary, tertiary, ghost and danger buttons, with size and loading examples."
-caption = "Button specimens from the public Carbon Panel design reference. They show the visual contract for the Svelte control."
+caption = "Light-theme button variants, heights and states from the public Carbon Panel design reference."
 
 [elements.status-colour-pairs]
 title = "The same server states in light and dark"
-caption = "Selected status labels and theme pairs from Carbon Panel. The ratios compare the label with its tag fill, rounded to one decimal place."
+caption = "Selected status labels and theme pairs from Carbon Panel. Ratios compare label text with the tag fill and are rounded to one decimal place."
 
 [diagrams."carbon-design-save-outcomes.webp"]
 title = "What happens to each draft"
@@ -30,13 +30,13 @@ steps = [
 ]
 +++
 
-I adapted [IBM Carbon](https://www.carbondesignsystem.com/getting-started/about-carbon/) for [Carbon Panel](/carbon-panel.html), a Minecraft server control panel. As the products grew, I wrote down which parts to carry forward. Panel now owns the shared design reference. [Carbon Desktop](/carbon-desktop.html), the native launcher, uses those foundations to give players a familiar hierarchy while keeping its own controls and layout.
+[Carbon Panel](/carbon-panel.html) owns the shared design reference for Panel and [Carbon Desktop](/carbon-desktop.html). Naphade adapted [IBM Carbon](https://www.carbondesignsystem.com/getting-started/about-carbon/) for Panel’s web interface. Desktop carries those foundations into a native launcher with its own controls and layout.
 
 ## From IBM Carbon to Carbon Mine
 
-IBM’s open-source Carbon Design System grew out of the IBM Design Language. The September 2026 Panel redesign built on the community Svelte implementation and its icon package. It adopted the v11 Gray 100 palette, IBM Plex Sans and Mono, square corners and a left-edge selection indicator. The application being forked was DiscoPanel. The UI used IBM Carbon packages and locally written Svelte components, with the exact dependencies recorded in the merged source. [IBM Carbon source and licence](https://github.com/carbon-design-system/carbon) · [Svelte upstream](https://github.com/carbon-design-system/carbon-components-svelte) · [September redesign](https://github.com/carbon-mine/carbonpanel/pull/9) · [Original dependency manifest](https://github.com/carbon-mine/carbonpanel/blob/5f41fc9c0ed36171ffbaefe1d86720c34263d2cc/web/mineserver/package.json)
+The September 2026 redesign of the DiscoPanel fork used IBM Carbon’s community Svelte implementation and icon package alongside local components. It adopted the v11 Gray 100 palette, IBM Plex Sans and Mono, square corners and a left-edge selection indicator. [IBM Carbon source and licence](https://github.com/carbon-design-system/carbon) · [Svelte upstream](https://github.com/carbon-design-system/carbon-components-svelte) · [September redesign](https://github.com/carbon-mine/carbonpanel/pull/9) · [Original dependency manifest](https://github.com/carbon-mine/carbonpanel/blob/5f41fc9c0ed36171ffbaefe1d86720c34263d2cc/web/mineserver/package.json)
 
-In October I established Panel’s own semantic token file and public reference. A rule such as “use the focus ring on an actionable field” can stay the same as the palette changes. The shared roles cover page, card and overlay surfaces, text, focus, boundaries and status. The current Panel guide uses Inter and JetBrains Mono and retains the square geometry and compact spacing from the earlier direction. It documents a four-pixel spacing rhythm and four control heights, with 40 pixels as the default. [October foundation PR](https://github.com/carbon-mine/carbonpanel/pull/318) · [Current design contract](https://github.com/carbon-mine/carbonpanel/blob/main/docs/design-system/README.md)
+In October Naphade established Panel’s semantic tokens and public reference. Both palettes assign the same roles to surfaces, text, focus, boundaries and status. The current guide specifies Inter, JetBrains Mono, square corners and a four-pixel spacing scale. [October foundation PR](https://github.com/carbon-mine/carbonpanel/pull/318) · [Current design contract](https://github.com/carbon-mine/carbonpanel/blob/main/docs/design-system/README.md)
 
 ### Buttons that show which action matters
 
@@ -50,7 +50,7 @@ In October I established Panel’s own semantic token file and public reference.
 
 ## States and consequences in Panel
 
-I applied the shared page header and control primitives across Panel’s dashboard, server pages, settings and Modpack Studio. The screen can use one primary action and quieter supporting actions without each page inventing its own sizing or focus treatment. The button component handles busy and disabled states. A status tag pairs foreground and background tokens with a visible label, so an operator can distinguish Running, Stopped or an unknown state without interpreting colour. The public guide shows those roles next to field errors, dialogs and loading states. [Panel adoption](https://github.com/carbon-mine/carbonpanel/pull/348) · [Component reference](https://carbonpanel.dev/design-system/#components)
+Naphade applied shared headers and controls across the dashboard, server pages, settings and Modpack Studio. The dashboard shows the hierarchy in context: one primary action, quieter supporting controls and text labels for server states. [Panel adoption](https://github.com/carbon-mine/carbonpanel/pull/348) · [Component reference](https://carbonpanel.dev/design-system/#components)
 
 ![Panel showcase dashboard with a cluster heading, a Create Server action and servers grouped by state.](/assets/portfolio/carbon-panel.webp "The public Panel showcase puts the shared header, primary action and labelled status tags together on an operator’s dashboard.")
 
@@ -83,7 +83,7 @@ Desktop’s design seed records the exact Panel revision and SHA-256 digests for
 
 ## How I use the system with coding agents
 
-I give agents the same starting point I use for review: the source tokens, the component examples and the relevant screen. The task brief identifies the primary action, permissions, loading and error states, narrower layouts and the keyboard path. When a pattern needs to change, the public Panel implementation plan puts the foundation and component work ahead of adopting it on multiple screens. That sequence lets agents working in parallel build on the same landed component. [Panel design contract](https://github.com/carbon-mine/carbonpanel/tree/main/docs/design-system) · [Example rollout plan](https://github.com/carbon-mine/carbonpanel/blob/main/docs/plans/design-system-sync.md)
+The design workflow starts with source tokens, component examples and the affected screen. Task briefs specify primary actions, permissions, loading and error states, narrow layouts and keyboard paths. The rollout plan puts shared components ahead of screen adoption so parallel changes can use the same implementation. [Panel design contract](https://github.com/carbon-mine/carbonpanel/tree/main/docs/design-system) · [Example rollout plan](https://github.com/carbon-mine/carbonpanel/blob/main/docs/plans/design-system-sync.md)
 
 ![Four steps from reading the design contract through shared changes, per-product implementation and UI review.](/assets/portfolio/carbon-design-review-workflow.webp "The design and review workflow, drawn from the Panel guide and Desktop’s contributor instructions.")
 

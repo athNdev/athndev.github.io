@@ -11,23 +11,23 @@ Full-stack software engineer based in Newcastle, Australia. [Full project index]
 
 **Allegro Energy Pty Ltd** · 2026 · Remote
 
-Built and deployed a full-stack energy-modelling application as the sole developer. I implemented the simulation engine and an ETL importer that reduced manual data preparation, and maintained a shared design system across the app.
+Sole developer of a deployed energy-modelling application. Implemented the simulation engine and an extract, transform and load (ETL) importer that reduced manual data preparation. Maintained the application’s shared design system.
 
-I built a suite of over 900 API and end-to-end tests from scratch. CI selects checks based on what changed, to validate agent-assisted work in merge requests and releases.
+Built over 900 API and end-to-end tests. CI selects checks based on the changes in merge requests and releases, including agent-assisted work.
 
-CI refreshes a local context database I built for AI agents. It uses embeddings to index project documentation, Git history and Jira work items. I wrote a hands-on onboarding course and product guides for staff, with CI checks and instructions for coding agents to keep the guides and course current.
+Built a local context database that indexes documentation, Git history and Jira work items with embeddings. CI refreshes the index. Wrote a hands-on onboarding course and product guides, with CI checks and agent instructions to keep them current.
 
 ### Software Developer, Legacy Game Modernisation
 
 **Splonix Pty Ltd** · Freelance · January–December 2024
 
-Reverse-engineered about 500 Adobe Animate files to restore a legacy mobile game. I reorganised the ActionScript codebase and set up Git LFS and build pipelines so development could continue.
+Reverse-engineered about 500 Adobe Animate files to restore a legacy mobile game. Reorganised the ActionScript codebase and configured Git LFS and build pipelines.
 
 ### Client Support Assistant (CSA)
 
 **Digital Technology Solutions, The University of Newcastle** · September 2022–January 2023
 
-Resolved student IT issues and triaged ServiceNow tickets against service-level agreements. I deployed computers for staff and research students and decommissioned campus hardware.
+Resolved student IT issues, triaged ServiceNow tickets against service-level agreements, deployed computers and decommissioned campus hardware.
 
 ### UI/UX Design and Implementation
 
@@ -44,7 +44,7 @@ Designed a gym retail kiosk in Figma and built it in Svelte and Electron for Fed
 - [TRaCE WIL Scholarship](https://www.newcastle.edu.au/scholarships/UNI_057)
 - School of Computer and Information Sciences Winter Research Scholarship
 
-My final-year honours project was [API Semantic Extensions for OpenAPI](/api-semantic-extensions.html). My winter research project was the [Privacy-Preserving AI Coding Assistant](/privacy-preserving-ai-coding-assistant.html).
+Honours project: [API Semantic Extensions for OpenAPI](/api-semantic-extensions.html). Winter research: [Privacy-Preserving AI Coding Assistant](/privacy-preserving-ai-coding-assistant.html).
 
 ## Skills and technologies
 

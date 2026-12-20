@@ -15,22 +15,22 @@ steps = [
 ]
 +++
 
-I built this Python prototype as a Winter Research Scholar at the University of Newcastle in 2026. The question was how a developer could ask a cloud model for coding help while keeping original source files and the substitution map on their machine.
+This Python prototype tested a coding workflow that sends pseudonymised context to a cloud model while keeping original source files and substitution mappings local. Naphade built it as a 2026 Winter Research Scholar at the University of Newcastle.
 
 ## What stays on the machine
 
-The prototype replaced identifiers and literals with pseudonyms before preparing a cloud request. The original files and the mappings needed to interpret those substitutions stayed local. This separated the context sent to the model from the data needed to translate its response back into the project.
+The prototype substituted identifiers and literals before preparing a request. It used the local mappings to interpret the response in the original project context.
 
 ![Diagram tracing local substitutions, approval of a cloud request, what crosses the boundary and separate approval of a file change.](/assets/portfolio/coding-assistant-local-boundary.webp "Prototype data flow. The original source and substitution map stay on the developer’s machine.")
 
 ## Approval before requests or edits
 
-I added a gateway that checked credentials, recorded activity in an audit log and required human approval before a cloud request or file change. The gateway failed closed, blocking the request or file change when a check failed. Permission to send context and permission to change a file were separate decisions. This let me exercise the two approval paths separately.
+The gateway checked credentials and recorded activity in an audit log. Cloud requests and file changes required separate human approvals. A failed check blocked the relevant action.
 
 ## Offline checks and fixture comparisons
 
-The prototype’s automated tests can exercise the round trip from context preparation to a proposed change offline. The evaluation harness runs coding fixtures under three conditions: a local model, the pseudonymised workflow, and a direct-cloud baseline on the fixture. It records whether the proposed fix passes the fixture checks and keeps blocked requests separate from baseline errors.
+The prototype’s automated tests can exercise the round trip from context preparation to a proposed change offline. The harness runs the same coding fixtures with a local model, the pseudonymised workflow and a direct-cloud baseline. It records whether the proposed fix passes the fixture checks and keeps blocked requests separate from baseline errors.
 
-These were controlled prototype exercises. They cover specific fixtures and approval paths. The experiments did not establish production effectiveness or a general privacy guarantee.
+The evaluation covered controlled fixtures and approval paths. Production effectiveness and general privacy guarantees remain unverified.
 
 [Education and scholarships](/resume.html)
