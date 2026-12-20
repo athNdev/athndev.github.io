@@ -30,13 +30,13 @@ steps = [
 ]
 +++
 
-[Carbon Panel](/carbon-panel.html) owns the shared design reference for Panel and [Carbon Desktop](/carbon-desktop.html). Naphade adapted [IBM Carbon](https://www.carbondesignsystem.com/getting-started/about-carbon/) for Panel’s web interface. Desktop carries those foundations into a native launcher with its own controls and layout.
+[Carbon Panel](/carbon-panel.html) owns the shared design reference for Panel and [Carbon Desktop](/carbon-desktop.html). I adapted [IBM Carbon](https://www.carbondesignsystem.com/getting-started/about-carbon/) for Panel’s web interface. Desktop carries those foundations into a native launcher with its own controls and layout.
 
 ## From IBM Carbon to Carbon Mine
 
 The September 2026 redesign of the DiscoPanel fork used IBM Carbon’s community Svelte implementation and icon package alongside local components. It adopted the v11 Gray 100 palette, IBM Plex Sans and Mono, square corners and a left-edge selection indicator. [IBM Carbon source and licence](https://github.com/carbon-design-system/carbon) · [Svelte upstream](https://github.com/carbon-design-system/carbon-components-svelte) · [September redesign](https://github.com/carbon-mine/carbonpanel/pull/9) · [Original dependency manifest](https://github.com/carbon-mine/carbonpanel/blob/5f41fc9c0ed36171ffbaefe1d86720c34263d2cc/web/mineserver/package.json)
 
-In October Naphade established Panel’s semantic tokens and public reference. Both palettes assign the same roles to surfaces, text, focus, boundaries and status. The current guide specifies Inter, JetBrains Mono, square corners and a four-pixel spacing scale. [October foundation PR](https://github.com/carbon-mine/carbonpanel/pull/318) · [Current design contract](https://github.com/carbon-mine/carbonpanel/blob/main/docs/design-system/README.md)
+In October, I introduced semantic tokens in Panel and published the design reference. Both palettes assign the same roles to surfaces, text, focus, boundaries and status. The current guide specifies Inter, JetBrains Mono, square corners and a four-pixel spacing scale. [October foundation PR](https://github.com/carbon-mine/carbonpanel/pull/318) · [Current design contract](https://github.com/carbon-mine/carbonpanel/blob/main/docs/design-system/README.md)
 
 ### Buttons that show which action matters
 
@@ -50,7 +50,7 @@ In October Naphade established Panel’s semantic tokens and public reference. B
 
 ## States and consequences in Panel
 
-Naphade applied shared headers and controls across the dashboard, server pages, settings and Modpack Studio. The dashboard shows the hierarchy in context: one primary action, quieter supporting controls and text labels for server states. [Panel adoption](https://github.com/carbon-mine/carbonpanel/pull/348) · [Component reference](https://carbonpanel.dev/design-system/#components)
+I rolled out shared headers and controls across the dashboard, server pages, settings and Modpack Studio. The dashboard shows the hierarchy in context: one primary action, quieter supporting controls and text labels for server states. [Panel adoption](https://github.com/carbon-mine/carbonpanel/pull/348) · [Component reference](https://carbonpanel.dev/design-system/#components)
 
 ![Panel showcase dashboard with a cluster heading, a Create Server action and servers grouped by state.](/assets/portfolio/carbon-panel.webp "The public Panel showcase puts the shared header, primary action and labelled status tags together on an operator’s dashboard.")
 
@@ -83,7 +83,7 @@ Desktop’s design seed records the exact Panel revision and SHA-256 digests for
 
 ## How I use the system with coding agents
 
-The design workflow starts with source tokens, component examples and the affected screen. Task briefs specify primary actions, permissions, loading and error states, narrow layouts and keyboard paths. The rollout plan puts shared components ahead of screen adoption so parallel changes can use the same implementation. [Panel design contract](https://github.com/carbon-mine/carbonpanel/tree/main/docs/design-system) · [Example rollout plan](https://github.com/carbon-mine/carbonpanel/blob/main/docs/plans/design-system-sync.md)
+When I brief coding agents, I point them to the source tokens, component examples and the affected screen. I specify the primary action, permissions, loading and error states, narrow layouts and keyboard paths. The rollout plan puts shared components ahead of screen adoption so parallel changes can use the same implementation. [Panel design contract](https://github.com/carbon-mine/carbonpanel/tree/main/docs/design-system) · [Example rollout plan](https://github.com/carbon-mine/carbonpanel/blob/main/docs/plans/design-system-sync.md)
 
 ![Four steps from reading the design contract through shared changes, per-product implementation and UI review.](/assets/portfolio/carbon-design-review-workflow.webp "The design and review workflow, drawn from the Panel guide and Desktop’s contributor instructions.")
 

@@ -11,7 +11,7 @@ alt = "Carbon Desktop Home with recent Minecraft instances and a selected instan
 caption = "The Home screen in a development build with sample instances."
 +++
 
-Carbon Desktop is a native Minecraft Java Edition launcher in development. It manages a local instance library and prepares vanilla installations. Naphade’s work focuses on modpack synchronisation and runtime isolation.
+Carbon Desktop is a native Minecraft Java Edition launcher in development. It manages a local instance library and prepares vanilla installations. My work focuses on modpack synchronisation and runtime isolation.
 
 ## Instance setup
 

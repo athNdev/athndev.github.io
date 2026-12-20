@@ -15,7 +15,7 @@ steps = [
 ]
 +++
 
-This Python prototype tested a coding workflow that sends pseudonymised context to a cloud model while keeping original source files and substitution mappings local. Naphade built it as a 2026 Winter Research Scholar at the University of Newcastle.
+As a 2026 Winter Research Scholar at the University of Newcastle, I built a Python prototype to test a coding workflow that sends pseudonymised context to a cloud model. The original source files and substitution mappings stay local.
 
 ## What stays on the machine
 

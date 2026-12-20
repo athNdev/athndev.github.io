@@ -10,7 +10,7 @@ alt = "Carbon Panel dashboard showing cluster CPU and memory, host health, and M
 caption = "The public showcase dashboard uses the shared page header, action buttons and status tags."
 +++
 
-Carbon Panel manages Minecraft servers on self-hosted Docker infrastructure. As maintainer, Atharv Naphade designed the dashboard and server settings, implemented staged updates with rollback, and built the release validation pipeline.
+Carbon Panel manages Minecraft servers on self-hosted Docker infrastructure. As maintainer, I designed the dashboard and server settings, implemented staged updates with rollback, and built the release validation pipeline.
 
 ## Run servers across Docker hosts
 
@@ -20,7 +20,7 @@ Freeze and Deep Sleep handle empty servers differently. Freeze suspends the cont
 
 ## Carbon design system
 
-Naphade established Panel’s shared CSS tokens and Svelte controls. The dashboard uses a shared page header and labelled status tags. Server pages, settings and Modpack Studio reuse the header, with padding set by the app shell. [Foundation changes](https://github.com/carbon-mine/carbonpanel/pull/318) · [Panel adoption](https://github.com/carbon-mine/carbonpanel/pull/348)
+I introduced shared CSS tokens and Svelte controls in Panel. The dashboard uses a shared page header and labelled status tags. Server pages, settings and Modpack Studio reuse the header, with padding set by the app shell. [Foundation changes](https://github.com/carbon-mine/carbonpanel/pull/318) · [Panel adoption](https://github.com/carbon-mine/carbonpanel/pull/348)
 
 The tokens give the light and dark palettes the same named roles for surfaces, text, actions and status. A four-pixel spacing scale and shared control heights keep dense screens aligned. The button component also defines focus, disabled and loading behaviour in one place. Token tests check contrast for key text, controls and status tags in both palettes. [Token tests](https://github.com/carbon-mine/carbonpanel/blob/main/web/carbon-panel/src/lib/design-system/tokens.test.ts)
 
@@ -46,7 +46,7 @@ World Library keeps reusable world revisions. World View renders the terrain fro
 
 ## Backup checks and retention
 
-Pre-restore integrity checks reject damaged archives before replacing world data. Retention is per backup task, so frequent world backups and full backups can follow separate schedules. Naphade implemented both changes. [Backup guide](https://carbonpanel.dev/docs/guides/backups/) · [Integrity and retention changes](https://github.com/carbon-mine/carbonpanel/pull/119)
+I added integrity checks to reject damaged archives before a restore replaces world data. I also made retention configurable per backup task, so frequent world backups and full backups can follow separate schedules. [Backup guide](https://carbonpanel.dev/docs/guides/backups/) · [Integrity and retention changes](https://github.com/carbon-mine/carbonpanel/pull/119)
 
 ## From pull request to release
 
